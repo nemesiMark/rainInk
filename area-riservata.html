@@ -10,6 +10,7 @@
 <meta name="ar-api" content="https://rainink-area-riservata.nemesi-mark.workers.dev">
 <meta name="ar-repo" content="nemesiMark/rainInk">
 <meta name="ar-branch" content="main">
+<meta name="ar-versione" content="1.0">
 <link rel="icon" type="image/svg+xml" href="images/comune/favicon.svg">
 <link rel="apple-touch-icon" href="images/comune/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -806,7 +807,7 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (r.status === 401 && percorso !== '/login') { esci(); throw new Error('Accesso scaduto, entra di nuovo'); }
-        if (!r.ok) throw new Error(d.errore || 'Errore ' + r.status);
+        if (!r.ok) { var e = new Error(d.errore || 'Errore ' + r.status); e.conflitto = !!d.conflitto; throw e; }
         return d;
       });
     }, function () { throw new Error('Nessuna connessione, riprova'); });
@@ -844,7 +845,7 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
       videoCaricati = Array.isArray(d.video); video = d.video || [];
       studioCaricato = Array.isArray(d.studio); studio = d.studio || [];
       testiCaricati = Array.isArray(d.testi); testi = d.testi || []; // idem per i testi
-      disegna(); stato('', ''); aggiornaSpazio();
+      fissaBase(); disegna(); stato('', ''); aggiornaSpazio();
       if (!mem.get('ar-guida-vista')) apriGuida(); // la prima volta si apre da sola
     })
       .catch(function (err) { stato('err', err.message, carica); });
@@ -1286,42 +1287,127 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
   }
   $('sv-ok').onclick = function () { dsv.close(); };
   dsv.addEventListener('cancel', function (e) { if (svAttivo) e.preventDefault(); }); // durante il salvataggio non si chiude
+  /* ---------- ar 1.0: si salvano solo le modifiche ----------
+     «sulSito» = i contenuti come sono sul sito (letti all'apertura o dopo l'ultimo salvataggio). A ogni
+     salvataggio si mandano solo le voci diverse da sulSito, ognuna con il valore di prima: se intanto
+     qualcuno le ha cambiate da un'altra parte (un altro dispositivo, chi cura il sito) il Worker non
+     salva e la pagina ricarica i contenuti, invece di riscrivere sopra le modifiche degli altri. */
+  var sulSito = null, nascostaDa = 0;
+  var CONFLITTO = 'Nel frattempo questo contenuto è stato cambiato da un\'altra parte (da un altro dispositivo o da chi cura il sito). Ho caricato la versione attuale: controlla e, se serve, rifai la modifica.';
+  function copia(x) { return JSON.parse(JSON.stringify(x)); }
+  function voceDi(elenco, id) { return (elenco || []).filter(function (v) { return v.id === id; })[0]; }
+  // dopo un salvataggio quello che è stato mandato entra in sulSito, come l'ha scritto il Worker
+  function allinea(loc, srv, chiavi) { chiavi.forEach(function (k) { if (srv[k] == null) delete loc[k]; else loc[k] = srv[k]; }); }
+  function diffImmagini(b, x) {
+    immagini.forEach(function (v) {
+      var p = voceDi(b.immagini, v.id);
+      if (p && p.foto === v.foto && (p.alt || '') === (v.alt || '')) return;
+      x.immagini.push({ id: v.id, foto: v.foto, alt: v.alt }); x.n++;
+      if (p) x.prima.immagini[v.id] = { foto: p.foto, alt: p.alt || '' };
+    });
+  }
+  function diffTesti(b, x, conLink) {
+    testi.forEach(function (v) {
+      var p = voceDi(b.testi, v.id);
+      if (p && p.testo === v.testo) return;
+      var o = { id: v.id, testo: v.testo }; if (conLink && 'link' in v) o.link = v.link;
+      x.testi.push(o); x.n++;
+      if (p) x.prima.testi[v.id] = p.testo;
+    });
+  }
+  function baseVoci(x, d) { // immagini e testi salvati: valori del sito nella pagina e in sulSito
+    [['immagini', immagini, ['foto', 'alt', 'provvisoria']], ['testi', testi, ['testo']]].forEach(function (t) {
+      x[t[0]].forEach(function (y) {
+        var srv = voceDi(d[t[0]], y.id), loc = voceDi(t[1], y.id); if (!srv) return;
+        if (loc) allinea(loc, srv, t[2]);
+        var i = sulSito[t[0]].findIndex(function (v) { return v.id === y.id; });
+        if (i >= 0) sulSito[t[0]][i] = copia(srv); else sulSito[t[0]].push(copia(srv));
+      });
+    });
+  }
+  function rinominaImmagini(x, d) { // foto fisse nuove: nome definitivo, anteprima locale finché il sito non le pubblica
+    (d.immagini || []).forEach(function (srv) {
+      var loc = voceDi(immagini, srv.id);
+      if (loc && loc.foto.indexOf('nuova:') === 0 && x.immagini.some(function (y) { return y.id === srv.id && y.foto === loc.foto; })) {
+        anteprimeLocali[srv.foto] = anteprimeLocali[loc.foto]; loc.foto = srv.foto;
+      }
+    });
+  }
+  // tornando sulla pagina dopo almeno un minuto si rileggono i contenuti; non mentre si sta facendo
+  // qualcosa o se ci sono modifiche non ancora salvate
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { nascostaDa = Date.now(); return; }
+    var lontano = nascostaDa && Date.now() - nascostaDa > 60000; nascostaDa = 0;
+    if (!lontano || !token || !sulSito || inCorso || $('vista-lavori').hidden) return;
+    if (document.querySelector('dialog[open]') || document.body.classList.contains('selezione') || differenze().n) return;
+    ricarica().catch(function () {});
+  });
+  var FORME_ELENCHI = {
+    lavori: function (l) { var o = { foto: l.foto, titolo: l.titolo }; if (l.video) o.video = l.video; else o.tipo = l.tipo || 'colori'; return o; },
+    ruota: function (r) { return { foto: r.foto, titolo: r.titolo }; },
+    studio: function (r) { return { foto: r.foto, titolo: r.titolo }; },
+    video: function (v) { return { foto: v.foto, titolo: v.titolo, video: v.video }; }
+  };
+  function elenchi() { return { lavori: lavori, ruota: ruotaCaricata ? ruota : null, studio: studioCaricato ? studio : null, video: videoCaricati ? video : null }; }
+  function fissaBase() { sulSito = copia({ lavori: lavori, ruota: ruota, studio: studio, video: video, immagini: immagini, testi: testi }); }
+  function differenze() {
+    var b = sulSito || { lavori: [], ruota: [], studio: [], video: [], immagini: [], testi: [] }, e = elenchi();
+    var x = { elenchi: {}, immagini: [], testi: [], prima: { immagini: {}, testi: {} }, n: 0 };
+    Object.keys(e).forEach(function (k) {
+      if (!e[k]) return;
+      var ora = e[k].map(FORME_ELENCHI[k]), prima = b[k] || [];
+      if (JSON.stringify(ora) === JSON.stringify(prima.map(FORME_ELENCHI[k]))) return;
+      x.elenchi[k] = ora; x.prima[k] = prima; x.n++;
+    });
+    diffImmagini(b, x); if (testiCaricati) diffTesti(b, x, false);
+    return x;
+  }
+  function aggiornaBase(x, d) {
+    if (!sulSito) return;
+    var loc = { lavori: lavori, ruota: ruota, studio: studio, video: video };
+    Object.keys(x.elenchi).forEach(function (k) {
+      var srv = d[k]; if (!Array.isArray(srv)) return;
+      sulSito[k] = copia(srv);
+      if (loc[k].length === srv.length) loc[k].forEach(function (l, i) { allinea(l, srv[i], ['foto', 'titolo', 'video', 'tipo']); });
+    });
+    baseVoci(x, d);
+  }
+  function ricarica() { // i contenuti di adesso (dopo un conflitto, o tornando sulla pagina)
+    return chiama('/lavori').then(function (d) {
+      lavori = d.lavori || []; immagini = d.immagini || [];
+      ruotaCaricata = Array.isArray(d.ruota); ruota = d.ruota || [];
+      videoCaricati = Array.isArray(d.video); video = d.video || [];
+      studioCaricato = Array.isArray(d.studio); studio = d.studio || [];
+      testiCaricati = Array.isArray(d.testi); testi = d.testi || [];
+      fissaBase(); disegna();
+    });
+  }
   function salva(msg, nuove) {
     clearTimeout(timer);
     if (nuove) Object.assign(fotoInAttesa, nuove);
     if (inCorso) { inAttesa = msg; return Promise.resolve(); }
     inCorso = true; inizioSalva(); // l'avanzamento si vede solo nella finestra di salvataggio
     var foto = fotoInAttesa; fotoInAttesa = {};
-    var inviati = lavori.map(function (l) { return l.foto; }), inviatiR = ruota.map(function (r) { return r.foto; }), inviatiS = studio.map(function (r) { return r.foto; }), inviatiV = video.map(function (v) { return v.foto; });
-    var imm = immagini.map(function (v) { return { id: v.id, foto: v.foto, alt: v.alt }; });
-    var corpo = { lavori: lavori.map(function (l) { var o = { foto: l.foto, titolo: l.titolo }; if (l.video) o.video = l.video; else o.tipo = l.tipo || 'colori'; return o; }),
-                  immagini: imm, nuoveFoto: foto, messaggio: 'Area riservata: ' + msg };
-    if (studioCaricato) corpo.studio = studio.map(function (r) { return { foto: r.foto, titolo: r.titolo }; });
-    if (ruotaCaricata) corpo.ruota = ruota.map(function (r) { return { foto: r.foto, titolo: r.titolo }; });
-    if (videoCaricati) corpo.video = video.map(function (v) { return { foto: v.foto, titolo: v.titolo, video: v.video }; });
-    if (testiCaricati) corpo.testi = testi.map(function (v) { return { id: v.id, testo: v.testo }; });
+    var x = differenze();
+    var corpo = Object.assign({ immagini: x.immagini, prima: x.prima, nuoveFoto: foto, messaggio: 'Area riservata: ' + msg }, x.elenchi);
+    if (testiCaricati) corpo.testi = x.testi;
     return chiama('/salva', corpo).then(function (d) {
-      // le foto nuove ricevono il nome definitivo; si aggiorna l'elenco attuale (che nel frattempo può
-      // essere stato riordinato) e si tiene l'anteprima locale finché il sito non pubblica la foto
+      // le foto nuove ricevono il nome definitivo; si tiene l'anteprima locale finché il sito non pubblica la foto
       var nomi = {};
-      inviati.forEach(function (f, i) { if (f.indexOf('nuova:') === 0 && d.lavori[i]) nomi[f] = d.lavori[i].foto; });
-      if (corpo.studio && d.studio) inviatiS.forEach(function (f, i) { if (f.indexOf('nuova:') === 0 && d.studio[i]) nomi[f] = d.studio[i].foto; });
-      if (corpo.ruota && d.ruota) inviatiR.forEach(function (f, i) { if (f.indexOf('nuova:') === 0 && d.ruota[i]) nomi[f] = d.ruota[i].foto; });
-      if (corpo.video && d.video) inviatiV.forEach(function (f, i) { if (f.indexOf('nuova:') === 0 && d.video[i]) nomi[f] = d.video[i].foto; });
-      lavori.concat(ruota, studio, video).forEach(function (l) { var n = nomi[l.foto]; if (n) { anteprimeLocali[n] = anteprimeLocali[l.foto]; l.foto = n; } });
-      (d.immagini || []).forEach(function (srv) {
-        var loc = immagini.filter(function (v) { return v.id === srv.id; })[0];
-        if (loc && loc.foto.indexOf('nuova:') === 0 && imm.some(function (x) { return x.id === srv.id && x.foto === loc.foto; })) {
-          anteprimeLocali[srv.foto] = anteprimeLocali[loc.foto]; loc.foto = srv.foto;
-        }
+      Object.keys(x.elenchi).forEach(function (k) {
+        x.elenchi[k].forEach(function (v, i) { if (v.foto && v.foto.indexOf('nuova:') === 0 && d[k] && d[k][i]) nomi[v.foto] = d[k][i].foto; });
       });
+      lavori.concat(ruota, studio, video).forEach(function (l) { var n = nomi[l.foto]; if (n) { anteprimeLocali[n] = anteprimeLocali[l.foto]; l.foto = n; } });
+      rinominaImmagini(x, d);
+      aggiornaBase(x, d);
       disegna();
       return true;
     }).catch(function (err) {
-      Object.assign(fotoInAttesa, foto);
+      if (!err.conflitto) Object.assign(fotoInAttesa, foto); // dopo un conflitto le foto non inviate non servono più
       return err;
     }).then(function (esito) {
       inCorso = false;
+      if (esito !== true && esito.conflitto) { inAttesa = null; fineSalva(false, CONFLITTO); ricarica().catch(function () {}); return; }
       if (inAttesa) { var m = inAttesa; inAttesa = null; salva(m); return; } // la finestra resta aperta per il salvataggio successivo
       if (esito === true) { fineSalva(true); aggiornaSpazio(); }
       else fineSalva(false, esito.message, function () { salva(msg); });
@@ -1332,6 +1418,10 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
   var MAX_MB = 30, LATO_MIN = 500;
   // si accettano JPG e PNG; prima dell'invio diventano JPG
   var FORMATI = 'JPG/JPEG o PNG';
+  // le pagine nascoste delle anteprime si aprono sempre nella versione online di adesso, mai da quella
+  // tenuta in memoria dal browser (GitHub Pages la tiene 10 minuti): un numero diverso a ogni apertura dell'area
+  var FRESCA = Date.now().toString(36);
+  function fresca(pagina) { var u = new URL(pagina, location.href); u.searchParams.set('ar', FRESCA); return u.href; }
   // r = larghezza / altezza come si vede sul computer; nota = cosa cambia sul telefono
   var FORME = {
     v45: { r: 4 / 5, nome: 'verticale 4:5', w: 1280, h: 1600 },
@@ -1556,7 +1646,7 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
           } catch (er) { fine(null); }
         }, 400);
       };
-      f.src = new URL(dove.pagina, location.href).href;
+      f.src = fresca(dove.pagina);
       document.body.appendChild(f);
     });
   }
@@ -2102,7 +2192,7 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
         } catch (er) { fine(null); }
       };
     });
-    f.src = new URL(pagina, location.href).href;
+    f.src = fresca(pagina);
     vtFin[k].appendChild(f);
     return c.pronta;
   }

@@ -849,3 +849,24 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    automatico / Usa la mia foto così com'è» con il suo anello. Punti che lampeggiano
                    ricalcolati con riquadri.py. Nei passi «Aggiungere una foto» e «Foto fisse» due
                    righe sulla scelta della misura.
+
+6.30 (03/12/2026)  Area riservata allineata al modello ar 1.0 della skill area-ris:
+                   - si salva solo quello che è cambiato (lavori, ruota, Lo studio, video, foto fisse,
+                     testi), con il valore che c'era quando la pagina l'ha letto; se intanto è cambiato
+                     da un'altra parte (un altro dispositivo o una modifica fatta a mano nei JSON) il
+                     Worker non salva, la pagina lo dice («Nel frattempo questo contenuto è stato
+                     cambiato da un'altra parte…») e ricarica i contenuti. Prima ogni salvataggio
+                     rimandava tutti gli elenchi com'erano all'apertura della pagina: poteva riportare
+                     indietro modifiche fatte nel frattempo e cancellare una foto appena caricata da un
+                     altro dispositivo. Nel Worker «lavori» ora è facoltativo come gli altri elenchi;
+                   - tornando sulla pagina dopo almeno un minuto i contenuti si rileggono da soli;
+                   - se GitHub rifiuta il collegamento (chiave non valida o senza permessi) la pagina lo
+                     dice chiaramente invece di far uscire con «Accesso scaduto» a ogni tentativo;
+                   - le anteprime aprono sempre la pagina online di adesso, mai quella tenuta in memoria
+                     dal browser; Worker solo https e solo dall'indirizzo del sito (ORIGINS);
+                   - pubblica.yml con le azioni di GitHub nuove (Node 24) e LEGGIMI.txt non più
+                     pubblicato online (prima si leggeva su nemesimark.github.io/rainInk/LEGGIMI.txt).
+                   Worker pubblicato su Cloudflare prima del push (obbligatorio: la pagina nuova non
+                   salva con il Worker di prima, che voleva sempre «lavori»); controllato online:
+                   risponde dal sito e rifiuta gli altri indirizzi. Verificato con verifica.sh della
+                   skill (generatore, Worker con GitHub finto, pagina in Chrome).

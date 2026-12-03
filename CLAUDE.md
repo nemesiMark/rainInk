@@ -18,6 +18,7 @@ Dettagli completi in **LEGGIMI.txt**: leggilo prima di modifiche non banali.
 - I testi con `data-testo`, le foto con `data-slot` e le gallerie si cambiano nei JSON di `data/` (`testi.json`, `immagini.json`, `lavori.json`, `ruota.json`, `video.json`, `studio-home.json`), **non nell'HTML**: `scripts/genera_lavori.py` riscrive le pagine a ogni pubblicazione.
 - Ogni foto/video/testo è indipendente: modificare una sezione non deve mai toccare altre sezioni o pagine (unica eccezione: i sottomenu della navbar).
 - Se cambia ciò che la pagina chiede al Worker, pubblica il Worker (`cd worker && wrangler deploy`) prima del push del sito.
+- Area riservata: segue il modello **ar 1.0** della skill `area-ris` (`~/.claude/skills/area-ris/modello`, siti in `SITI.md`). Ogni correzione o miglioria all'area va prima nel modello, poi qui; verifica con `bash ~/.claude/skills/area-ris/strumenti/verifica.sh .` e, se cambia il Worker, `npx wrangler deploy` da `worker/` prima del push.
 - Le schermate della guida stanno in `images/guida/`; i punti `data-punti` si ricalcolano con `riquadri.py` della skill area-ris.
 
 ## Dati provvisori

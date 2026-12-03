@@ -68,6 +68,11 @@ const FOTO_VALIDA = /^images\/(lavori|flash|home|studio|piercing)\/[a-z0-9][a-z0
 export default {
   async fetch(request, env) {
     const cors = intestazioniCors(request, env);
+    // solo connessioni sicure: niente http (password e accesso viaggerebbero in chiaro)
+    if (schema(request) !== "https") return json({ errore: "Usa l'indirizzo sicuro (https)" }, 403, cors);
+    // dal browser si accetta solo l'area riservata del sito (origini in ORIGINS, tutte https)
+    const origine = request.headers.get("Origin");
+    if (origine && !origini(env).includes(origine)) return json({ errore: "Origine non ammessa" }, 403, cors);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     try {
       const url = new URL(request.url);
@@ -80,8 +85,9 @@ export default {
       if (request.method === "POST" && url.pathname === "/password") return await cambiaPassword(request, env, cors);
       return json({ errore: "Indirizzo non valido" }, 404, cors);
     } catch (e) {
-      const stato = e && e.stato ? e.stato : 500;
-      return json({ errore: e && e.utente ? e.message : "Errore del servizio, riprova tra poco" }, stato, cors);
+      // un 401 vuol dire solo «accesso scaduto»: nessun altro rifiuto deve far uscire chi lavora (ar 1.0)
+      const stato = e && e.stato ? (e.stato === 401 ? 502 : e.stato) : 500;
+      return json({ errore: e && e.utente ? e.message : "Errore del servizio, riprova tra poco", ...(e && e.conflitto ? { conflitto: true } : {}) }, stato, cors);
     }
   },
 };
@@ -276,8 +282,8 @@ async function leggiJson(env, percorso, sha) {
  */
 async function salva(request, env, cors) {
   const corpo = await request.json().catch(() => null);
-  if (!corpo || !Array.isArray(corpo.lavori)) throw errore("Dati non validi", 400);
-  if (corpo.lavori.length > MAX_LAVORI) throw errore("Troppi lavori", 400);
+  if (!corpo || typeof corpo !== "object" || (corpo.lavori != null && !Array.isArray(corpo.lavori))) throw errore("Dati non validi", 400);
+  if (corpo.lavori && corpo.lavori.length > MAX_LAVORI) throw errore("Troppi lavori", 400);
   const nuove = corpo.nuoveFoto && typeof corpo.nuoveFoto === "object" ? corpo.nuoveFoto : {};
   if (Object.keys(nuove).length > MAX_FOTO_PER_SALVATAGGIO) throw errore("Troppe foto in una volta", 400);
 
@@ -296,7 +302,7 @@ async function salva(request, env, cors) {
 
   // elenco: ogni campo controllato, testi ripuliti; le foto hanno il gruppo del portfolio
   // (tipo: colori, bn, studio), i video vanno sempre nel gruppo Video
-  const lavori = corpo.lavori.map((l, i) => {
+  const lavori = !corpo.lavori ? null : corpo.lavori.map((l, i) => {
     const titolo = pulisci(l && l.titolo, 80);
     const foto = String((l && l.foto) || ""), video = String((l && l.video) || "");
     if (!titolo) throw errore(`Manca il titolo del lavoro n. ${i + 1}`, 400);
@@ -325,7 +331,7 @@ async function salva(request, env, cors) {
   const release = await releaseVideo(env, false);
   const allegati = release ? await allegatiVideo(env, release.id) : [];
   const nomiAllegati = new Set(allegati.map((a) => a.name));
-  for (const x of [...lavori, ...(videoHome || [])])
+  for (const x of [...(lavori || []), ...(videoHome || [])])
     if (x.video && !nomiAllegati.has(x.video.slice(6))) throw errore(`Il video «${x.titolo}» non è stato caricato, riprova`, 400);
 
   // ruota della home: elenco a sé, solo foto e titolo
@@ -374,18 +380,20 @@ async function salva(request, env, cors) {
 
   const giorno = new Date().toISOString().slice(0, 10);
   for (const f of blobFoto) {
-    const lavoro = lavori.find((l) => l.foto === f.id) || (ruota || []).find((r) => r.foto === f.id) || (studio || []).find((r) => r.foto === f.id) || (videoHome || []).find((v) => v.foto === f.id);
+    const lavoro = (lavori || []).find((l) => l.foto === f.id) || (ruota || []).find((r) => r.foto === f.id) || (studio || []).find((r) => r.foto === f.id) || (videoHome || []).find((v) => v.foto === f.id);
     const slot = Object.entries(scelte).find(([, v]) => v.foto === f.id);
     if (!lavoro && !slot) continue; // foto caricata ma non usata: si ignora
     const nome = `${giorno}-${slug(lavoro ? lavoro.titolo : slot[0])}-${casuale(6)}.${f.est}`;
     percorsi[f.id] = CARTELLA_FOTO + nome;
-    for (const l of [...lavori, ...(ruota || []), ...(studio || []), ...(videoHome || [])]) if (l.foto === f.id) l.foto = percorsi[f.id];
+    for (const l of [...(lavori || []), ...(ruota || []), ...(studio || []), ...(videoHome || [])]) if (l.foto === f.id) l.foto = percorsi[f.id];
     for (const v of Object.values(scelte)) if (v.foto === f.id) v.foto = percorsi[f.id];
   }
 
   // fino a 3 tentativi se nel frattempo il ramo è cambiato
   for (let tentativo = 0; tentativo < 3; tentativo++) {
     const { sha, lavori: prima, immagini: immPrima, ruota: ruotaPrima, video: videoPrima, testi: testiPrima, studio: studioPrima } = await statoAttuale(env);
+    controllaPrima(corpo.prima, { lavori: prima, ruota: ruotaPrima, studio: studioPrima, video: videoPrima, immagini: immPrima, testi: testiPrima });
+    const lavoriNuovi = lavori || prima; // ar 1.0: senza «lavori» l'elenco resta com'è
     for (const id of Object.keys(testiScelti))
       if (!testiPrima.some((v) => v.id === id)) throw errore("Testo sconosciuto: ricarica la pagina", 400);
     const testi = testiPrima.map((v) => {
@@ -399,7 +407,7 @@ async function salva(request, env, cors) {
     const ruotaNuova = ruota || ruotaPrima;
     const studioNuovo = studio || studioPrima;
     const videoNuovo = videoHome || videoPrima;
-    const usate = new Set([...lavori, ...immagini, ...ruotaNuova, ...studioNuovo, ...videoNuovo].map((x) => x.foto));
+    const usate = new Set([...lavoriNuovi, ...immagini, ...ruotaNuova, ...studioNuovo, ...videoNuovo].map((x) => x.foto));
     const daCancellare = [...new Set([...prima, ...immPrima, ...ruotaPrima, ...studioPrima, ...videoPrima].map((l) => l && l.foto).filter((p) =>
       typeof p === "string" && p.startsWith(CARTELLA_FOTO) && FOTO_VALIDA.test(p) && !usate.has(p)))];
 
@@ -410,7 +418,7 @@ async function salva(request, env, cors) {
       const blob = await gh(env, "git/blobs", "POST", { content: f.b64, encoding: "base64" });
       albero.push({ path: percorsi[f.id], mode: "100644", type: "blob", sha: blob.sha });
     }
-    if (JSON.stringify(lavori) !== JSON.stringify(prima))
+    if (lavori && JSON.stringify(lavori) !== JSON.stringify(prima))
       albero.push({ path: FILE_LAVORI, mode: "100644", type: "blob", content: JSON.stringify(lavori, null, 2) + "\n" });
     if (immPrima.length && JSON.stringify(immagini) !== JSON.stringify(immPrima))
       albero.push({ path: FILE_IMMAGINI, mode: "100644", type: "blob", content: JSON.stringify(immagini, null, 2) + "\n" });
@@ -423,7 +431,7 @@ async function salva(request, env, cors) {
     if (testiPrima.length && JSON.stringify(testi) !== JSON.stringify(testiPrima))
       albero.push({ path: FILE_TESTI, mode: "100644", type: "blob", content: JSON.stringify(testi, null, 2) + "\n" });
     for (const p of daCancellare) albero.push({ path: p, mode: "100644", type: "blob", sha: null });
-    if (!albero.length) return json({ lavori, immagini, ruota: ruotaNuova, studio: studioNuovo, video: videoNuovo, testi, commit: sha }, 200, cors); // niente da salvare
+    if (!albero.length) return json({ lavori: lavoriNuovi, immagini, ruota: ruotaNuova, studio: studioNuovo, video: videoNuovo, testi, commit: sha }, 200, cors); // niente da salvare
 
     const nuovoAlbero = await gh(env, "git/trees", "POST", { base_tree: commit.tree.sha, tree: albero });
     const messaggio = pulisci(corpo.messaggio, 100) || "Area riservata: aggiornati i lavori del portfolio";
@@ -432,11 +440,11 @@ async function salva(request, env, cors) {
       await gh(env, `git/refs/heads/${env.BRANCH}`, "PATCH", { sha: nuovoCommit.sha, force: false });
       // video della release che nessun elenco usa più (al massimo 10 per volta). Quelli caricati da
       // meno di 6 ore si lasciano: potrebbero essere in attesa di conferma in un'altra finestra
-      const videoUsati = new Set([...lavori, ...videoNuovo].map((x) => x.video).filter(Boolean).map((v) => v.slice(6)));
+      const videoUsati = new Set([...lavoriNuovi, ...videoNuovo].map((x) => x.video).filter(Boolean).map((v) => v.slice(6)));
       const vecchio = Date.now() - 6 * 3600 * 1000;
       for (const a of allegati.filter((a) => !videoUsati.has(a.name) && Date.parse(a.created_at) < vecchio).slice(0, 10))
         await gh(env, `releases/assets/${a.id}`, "DELETE").catch(() => {});
-      return json({ lavori, immagini, ruota: ruotaNuova, studio: studioNuovo, video: videoNuovo, testi, commit: nuovoCommit.sha }, 200, cors);
+      return json({ lavori: lavoriNuovi, immagini, ruota: ruotaNuova, studio: studioNuovo, video: videoNuovo, testi, commit: nuovoCommit.sha }, 200, cors);
     } catch (e) {
       if (e.stato !== 422) throw e; // 422: il ramo è andato avanti, si riprova sul nuovo stato
     }
@@ -506,14 +514,34 @@ async function gh(env, percorso, metodo = "GET", corpo) {
     headers: { ...intestazioniGh(env), ...(corpo ? { "Content-Type": "application/json" } : {}) },
     body: corpo ? JSON.stringify(corpo) : undefined,
   });
-  if (!r.ok) { const e = new Error(`GitHub ${r.status}`); e.stato = r.status; throw e; }
+  if (!r.ok) {
+    // ar 1.0: se GitHub rifiuta la chiave (scaduta, cancellata, senza permessi) o è occupato, un messaggio
+    // chiaro e mai un 401, che la pagina leggerebbe come «accesso scaduto» facendo uscire chi lavora
+    if (r.status === 401) throw errore("Il sito non riesce più a salvare: il collegamento con GitHub non è valido (chiave scaduta o cancellata). Avvisa chi cura il sito.", 502);
+    if (r.status === 403 || r.status === 429) {
+      if (r.headers.get("x-ratelimit-remaining") === "0" || r.headers.get("retry-after")) throw errore("GitHub è occupato in questo momento: riprova tra qualche minuto.", 503);
+      throw errore("Il sito non riesce a salvare: il collegamento con GitHub non ha i permessi giusti. Avvisa chi cura il sito.", 502);
+    }
+    const e = new Error(`GitHub ${r.status}`); e.stato = r.status; throw e;
+  }
   return r.status === 204 ? null : r.json();
 }
 
 /* ---------- utilità ---------- */
 
+// solo le origini https di ORIGINS (un indirizzo http scritto per sbaglio viene ignorato)
+function origini(env) {
+  return String(env.ORIGINS || "").split(",").map((s) => s.trim()).filter((s) => s.startsWith("https://"));
+}
+
+// schema con cui è arrivata la richiesta (Cloudflare lo scrive in cf-visitor)
+function schema(request) {
+  try { const v = JSON.parse(request.headers.get("cf-visitor") || "{}"); if (v.scheme) return v.scheme; } catch (e) {}
+  return new URL(request.url).protocol.replace(":", "");
+}
+
 function intestazioniCors(request, env) {
-  const ammessi = String(env.ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const ammessi = origini(env);
   const origine = request.headers.get("Origin") || "";
   return {
     "Access-Control-Allow-Origin": ammessi.includes(origine) ? origine : (ammessi[0] || "null"),
@@ -526,6 +554,36 @@ function intestazioniCors(request, env) {
 
 function json(dati, stato, cors) {
   return new Response(JSON.stringify(dati), { status: stato, headers: { ...cors, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
+/* ---------- ar 1.0: niente salvataggi sopra le modifiche degli altri ----------
+ * La pagina manda solo le voci che ha cambiato e, in «prima», com'erano quando le ha lette. Se
+ * intanto sul sito sono cambiate (un altro dispositivo, chi cura il sito) non si salva nulla: la
+ * pagina ricarica i contenuti e chi scrive rifà la modifica. Le pagine vecchie non mandano «prima»
+ * e salvano come sempre. */
+function forma(x) { // confronto che non dipende dall'ordine dei campi né dai campi vuoti
+  return JSON.stringify(x, (k, v) => (v && typeof v === "object" && !Array.isArray(v)
+    ? Object.fromEntries(Object.keys(v).filter((c) => v[c] != null && v[c] !== "").sort().map((c) => [c, v[c]])) : v));
+}
+function conflitto() {
+  const e = errore("Nel frattempo questo contenuto è stato cambiato da un'altra parte (da un altro dispositivo o da chi cura il sito): ricarica la pagina e rifai la modifica.", 409);
+  e.conflitto = true;
+  return e;
+}
+function controllaPrima(prima, ora) {
+  if (!prima || typeof prima !== "object") return;
+  for (const [nome, voci] of Object.entries(prima.gallerie || {}))
+    if (forma((ora.gallerie || {})[nome] || []) !== forma(voci)) throw conflitto();
+  for (const k of ["lavori", "ruota", "studio", "video"]) // elenchi a sé (Rain Ink)
+    if (Array.isArray(prima[k]) && forma(ora[k] || []) !== forma(prima[k])) throw conflitto();
+  for (const [id, p] of Object.entries(prima.immagini || {})) {
+    const s = (ora.immagini || []).find((v) => v.id === id);
+    if (!s || forma({ foto: s.foto, alt: s.alt }) !== forma({ foto: p && p.foto, alt: p && p.alt })) throw conflitto();
+  }
+  for (const [id, p] of Object.entries(prima.testi || {})) {
+    const s = (ora.testi || []).find((v) => v.id === id);
+    if (!s || String(s.testo || "") !== String(p)) throw conflitto();
+  }
 }
 
 function errore(messaggio, stato) { const e = new Error(messaggio); e.stato = stato; e.utente = true; return e; }
