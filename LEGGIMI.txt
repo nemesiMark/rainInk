@@ -916,3 +916,8 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    allo stesso modo il menu del telefono, il riquadro «Prenota», la cornice della
                    foto nello Studio e il colore della barra del browser (theme-color).
                    style.css ?v=91.
+6.34 (04/12/2026)  Fondi ancora più chiari: pagine #333136, sezioni alternate e riquadri #3c3a3f,
+                   schede #45434a, fili e bordi #57545c, sezioni della home #4a484e; testo
+                   secondario #bdb8ae per restare leggibile. Schiariti di pari passo menu del
+                   telefono, riquadro «Prenota», cornice della foto nello Studio, filtro attivo
+                   del portfolio e theme-color. style.css ?v=92.

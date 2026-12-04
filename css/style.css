@@ -6,12 +6,12 @@
 
 /* ---------- Variabili e reset ---------- */
 :root {
-  --bg: #232226;          /* fondo */
-  --bg2: #2c2a2f;         /* sezioni alternate e riquadri */
-  --card: #343237;        /* campi e schede */
-  --line: #45424a;        /* fili e bordi */
+  --bg: #333136;          /* fondo */
+  --bg2: #3c3a3f;         /* sezioni alternate e riquadri */
+  --card: #45434a;        /* campi e schede */
+  --line: #57545c;        /* fili e bordi */
   --txt: #ebe3d2;         /* testo principale, avorio */
-  --mute: #aaa59c;        /* testo secondario */
+  --mute: #bdb8ae;        /* testo secondario */
   --red: #d6342c;         /* rosso del marchio */
   --red2: #ff5a4a;        /* rosso neon, per testi e dettagli sul nero */
   --paper: #efe6d3;       /* carta dei disegni */
@@ -63,7 +63,7 @@ section { padding: clamp(5rem, 10vw, 7.5rem) 0; }
   linear-gradient(90deg, transparent, rgba(255, 90, 74, .7), transparent) top / 100% 1px no-repeat,
   radial-gradient(ellipse 50% 80px at 50% 0, rgba(255, 90, 74, .12), transparent) top / 100% 160px no-repeat,
   linear-gradient(180deg, var(--bg), transparent 12%, transparent 88%, var(--bg)),
-  #3a383d; }
+  #4a484e; }
 /* sezioni della home più chiare (grigio antracite caldo, sopra e sotto sfuma nel nero); nei Lavori una luce soffusa dietro la lastra al centro */
 .home-page main > section#lavori { background-image:
   linear-gradient(90deg, transparent, rgba(255, 90, 74, .7), transparent),
@@ -147,7 +147,7 @@ section { padding: clamp(5rem, 10vw, 7.5rem) 0; }
   .burger { display: block; }
   .links { position: absolute; top: calc(100% + 14px); left: 0; right: 0; flex-direction: column; gap: 8px; padding: 12px;
     max-height: calc(100svh - 110px); overflow-y: auto;
-    border-radius: 18px; background: rgba(40, 38, 43, .97); border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 18px; background: rgba(56, 54, 59, .97); border: 1px solid rgba(255, 255, 255, .07);
     box-shadow: 0 30px 60px -10px rgba(0, 0, 0, .9);
     visibility: hidden; opacity: 0; transform: rotateX(-12deg) scale(.97); transform-origin: top right;
     transition: opacity 200ms var(--ease), transform 220ms var(--ease), visibility 0s 220ms; }
@@ -204,7 +204,7 @@ section { padding: clamp(5rem, 10vw, 7.5rem) 0; }
 .filters button[aria-pressed="true"] { color: var(--txt); }
 @media (hover: hover) and (pointer: fine) { .filters button:hover { color: var(--txt); } }
 .seg-thumb { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 10px; background: linear-gradient(180deg, #2c2c33, #1b1b20); box-shadow: 0 1px 0 rgba(255, 255, 255, .08) inset, 0 3px 0 #050506; transition: transform 350ms var(--ease), width 350ms var(--ease); }
-.filters:not(.has-thumb) button[aria-pressed="true"] { background: #3e3c42; }
+.filters:not(.has-thumb) button[aria-pressed="true"] { background: #4e4c52; }
 
 .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem 1.4rem; }
 .work button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; }
@@ -417,7 +417,7 @@ section { padding: clamp(5rem, 10vw, 7.5rem) 0; }
    RIQUADRO «PRENOTA» (fine della home e delle pagine)
    ====================================================== */
 .book { text-align: center; }
-.book .box { position: relative; padding: clamp(3.5rem, 8vw, 5rem) 24px; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, #333136, #2a282d); border: 1px solid var(--line); }
+.book .box { position: relative; padding: clamp(3.5rem, 8vw, 5rem) 24px; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, #434146, #3a383d); border: 1px solid var(--line); }
 .book .box::before { content: ""; position: absolute; left: 50%; top: -60%; width: 80%; height: 120%; transform: translateX(-50%); pointer-events: none; background: radial-gradient(ellipse at 50% 50%, rgba(214, 52, 44, .16), transparent 65%); }
 .book .box > * { position: relative; }
 .book h2 { font-size: clamp(2.2rem, 5.5vw, 4.4rem); margin: 0 0 1rem; }
@@ -559,7 +559,7 @@ animation:insegna 7s infinite steps(1,end)}
 .clips.fuori .clips-tr, .studio-cols.fuori .sc-col, html.zoom .clips-tr, html.zoom .studio-cols .sc-col { animation-play-state: paused; }
 .studio-cols.gira .sc-giu { animation-direction: reverse; }
 @keyframes scorriSu { to { transform: translate3d(0, -50%, 0); } }
-.about .frame { position: relative; border-radius: var(--r); padding: 40px; background: #29272c; border: 1px solid var(--line); box-shadow: 0 0 0 10px var(--bg2), 0 0 0 11px var(--line); }
+.about .frame { position: relative; border-radius: var(--r); padding: 40px; background: #39373c; border: 1px solid var(--line); box-shadow: 0 0 0 10px var(--bg2), 0 0 0 11px var(--line); }
 .about .frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
 .about .frame img[src$=".svg"] { filter: invert(1) hue-rotate(180deg) contrast(1.1); opacity: .9; }   /* i disegni in negativo; le foto restano come sono */
 .steps { display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); list-style: none; counter-reset: s; }
