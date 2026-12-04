@@ -870,3 +870,42 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    salva con il Worker di prima, che voleva sempre «lavori»); controllato online:
                    risponde dal sito e rifiuta gli altri indirizzi. Verificato con verifica.sh della
                    skill (generatore, Worker con GitHub finto, pagina in Chrome).
+6.31 (04/12/2026)  Home, «Lavori recenti»: ogni foto della ruota è una lastra laccata in 3D vero,
+                   come le icone degli strumenti di Nemesi Web: corpo nero lucido con spessore e
+                   spigoli smussati, la foto davanti sotto la lacca, riflessi di uno studio di luci
+                   (uno rosso come il marchio). Il modello è fatto in Blender
+                   (scripts/blender/lastra.py → modelli/lastra.bin, 50 KB) e lo disegna Three.js r147
+                   (js/vendor/three.min.js, copiato da Nemesi Web) con js/lastre3d.js, caricato solo
+                   quando la ruota sta per entrare nello schermo. Il movimento resta quello di
+                   js/home.js, che passa le pose; le foto in HTML restano sotto, invisibili, per
+                   tocchi, tastiera e lettori di schermo. Senza WebGL e nell'anteprima dell'area
+                   riservata resta la ruota in CSS (anche lei con cornice e fianchi).
+                   Sfondo della home più chiaro: Lavori, Video, Studio, Dove siamo e Contatti in
+                   grigio antracite caldo che sopra e sotto sfuma nel nero; nei Lavori una luce
+                   soffusa dietro la lastra al centro. Il filo rosso in cima a ogni sezione resta
+                   com'era. style.css ?v=88, home.js ?v=17, lastre3d.js ?v=1 (poi 2).
+                   Col mouse sopra una lastra (qualunque, anche ai lati) i suoi bordi si accendono
+                   di neon rosso con un alone dietro; si spegne quando il mouse esce. L'alone sfuma piano
+                   fino a sparire, senza lo stacco netto in alto (la tela 3D ora ha 240 px di margine
+                   sopra e sotto invece di 70, e l'alone è disegnato su una tela più ampia). Poi, su
+                   richiesta, alone molto più stretto e leggero (due volte). lastre3d.js ?v=7, style.css ?v=89.
+                   Per rifare la lastra: /Applications/Blender.app/Contents/MacOS/Blender -b -P
+                   scripts/blender/lastra.py (poi aumentare ?v= di lastra.bin in js/lastre3d.js).
+
+6.32 (04/12/2026)  Home, sezione «Video»: al posto del nastro che scorre c'è una giostra 3D come quella
+                   dei Tool del vecchio sito di Nemesi Web. Le sette lastre laccate, verticali (9:16),
+                   stanno su un cerchio intero rivolte verso l'esterno, viste un poco dall'alto, con
+                   un'orbita rossa accesa sotto; ondeggiano piano. Gira da sola, un video alla volta
+                   ogni 3,2 s; si ferma col mouse sopra e per 6 s dopo un tocco, un trascinamento,
+                   le frecce, i puntini o la tastiera. La lastra davanti mostra il suo video muto in
+                   loop (le altre la copertina, ai lati più scure e sfocate); toccandola si apre il
+                   video a tutto schermo con l'audio, toccando un'altra lastra quella viene davanti.
+                   Sotto: numero, titolo, frecce e puntini come nei Lavori. Col mouse sopra una lastra
+                   i bordi si accendono di neon rosso con lo stesso alone stretto dei Lavori.
+                   Senza WebGL, nell'anteprima dell'area riservata o se qualcosa non si carica resta
+                   il nastro di prima; l'area riservata non cambia (data/video.json).
+                   File: js/giostra-video.js (nuovo), modelli/lastra-video.bin (nuovo, da
+                   scripts/blender/lastra.py -- video); js/lastre3d.js mette in comune studio di luci,
+                   lacca, neon e alone (window.__lastre); js/home.js passa dati e tutto schermo
+                   (window.__video). style.css ?v=90, home.js ?v=18, lastre3d.js ?v=8,
+                   giostra-video.js ?v=1.

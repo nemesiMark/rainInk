@@ -41,7 +41,7 @@ function fuoriSchermo(el) {
   function sfoca(im, cv) {
     function draw() {
       if (!im.naturalWidth) return;
-      var w = 240, h = 300, pw = 120, ph = 150, r = 14 * w / Math.max(ring.offsetWidth, 1);
+      var w = 240, h = 300, pw = 120, ph = 150, r = 14 * w / Math.max(ring.offsetWidth, 1);  // ~ angoli della foto dentro la cornice
       var p = document.createElement('canvas'); p.width = pw; p.height = ph;
       var pc = p.getContext('2d'), sc = Math.max(pw / im.naturalWidth, ph / im.naturalHeight);
       pc.imageSmoothingEnabled = true; pc.imageSmoothingQuality = 'high';
@@ -65,11 +65,14 @@ function fuoriSchermo(el) {
     var im = f.querySelector('img'), sf = document.createElement('canvas'); sf.className = 'sf'; sf.setAttribute('aria-hidden', 'true');
     f.insertBefore(sf, im.nextSibling); sfoca(im, sf);
     var om = document.createElement('i'); om.className = 'ombra'; om.setAttribute('aria-hidden', 'true'); f.insertBefore(om, sf.nextSibling);
+    ['sx', 'dx'].forEach(function (l) { var e = document.createElement('i'); e.className = 'lato ' + l; e.setAttribute('aria-hidden', 'true'); f.appendChild(e); });
     return { sf: sf, om: om, v: {} };
   });
   // scrive uno stile solo se è cambiato (meno lavoro per il browser a ogni fotogramma)
   function set(k, el, prop, val) { var c = veli[k].v, key = prop + (el === faces[k] ? '' : el.className); if (c[key] !== val) { c[key] = val; el.style[prop] = val; } }
-  function size() { W = ring.offsetWidth; }
+  function size() { W = ring.offsetWidth; if (R3.misura) R3.misura(); }
+  // le lastre in 3D vero (js/lastre3d.js, modello fatto in Blender) leggono qui le pose: le foto qui sotto restano per tocchi, tastiera e lettori di schermo
+  var R3 = window.__ruota = { wheel: wheel, ring: ring, faces: faces, pose: [], disegna: null, misura: null };
   function show(i) {
     if (i === idx) return; idx = i;
     dots.forEach(function (d, k) { d.setAttribute('aria-current', String(k === i)); });
@@ -87,12 +90,14 @@ function fuoriSchermo(el) {
       var a = Math.abs(o), c = Math.min(a, 1), sg = o < 0 ? -1 : 1;
       var x = o * W * .3 + sg * c * W * .32, z = (1 - c) * 90 - a * 40;
       f.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,' + z.toFixed(2) + 'px) rotateY(' + (-sg * c * 50).toFixed(3) + 'deg) scale(' + (1 - c * .2).toFixed(4) + ')';
+      R3.pose[k] = { x: x, z: z, ry: -sg * c * 50, s: 1 - c * .2, c: c, a: a, op: a > 2.6 ? Math.max(0, 3.4 - a) : 1 };
       set(k, veli[k].sf, 'opacity', c.toFixed(3));
       set(k, veli[k].om, 'opacity', Math.min(1, c * .62 + Math.max(a - 1, 0) * .1).toFixed(3));
       set(k, f, 'opacity', a > 2.6 ? Math.max(0, 3.4 - a).toFixed(3) : '1');
       set(k, f, 'zIndex', String(Math.round(100 - a * 10)));
     });
     show(((Math.round(pos)) % N + N) % N);
+    if (R3.disegna) R3.disegna();
   }
   // ogni passaggio è un movimento a tempo con partenza e arrivo morbidi, uguale su schermi a 60 o 120 Hz
   // (dopo un trascinamento la foto si assesta senza ripartire piano: frenata finale e basta)
@@ -256,6 +261,8 @@ function fuoriSchermo(el) {
     f.addEventListener('click', function () { apri(+f.dataset.k, f); });
     f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(+f.dataset.k, f); } });
   });
+  // per la giostra 3D dei video (js/giostra-video.js): stessi dati e stesso tutto schermo
+  window.__video = { box: box, dati: dati, apri: function (i, da) { apri(i, da); } };
 
   function apri(i, da) {
     var last = da || document.activeElement;

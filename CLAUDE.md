@@ -13,6 +13,10 @@ Dettagli completi in **LEGGIMI.txt**: leggilo prima di modifiche non banali.
 - Niente commit/push di tua iniziativa: Mark prova prima in locale. Commit e push solo su richiesta o con «g».
 - «g» = commit e push: `git pull --rebase --autostash`, poi `python3 scripts/genera_lavori.py` e `python3 scripts/genera_lavori.py --check`, `git add -A`, commit in italiano, `git push`; poi attendi GitHub Actions (`gh run list`) e controlla il sito online.
 
+## Ruota dei lavori in 3D
+- Le foto di «Lavori recenti» sono lastre 3D: modello Blender `scripts/blender/lastra.py` → `modelli/lastra.bin`, disegnate da `js/lastre3d.js` con Three.js r147 (`js/vendor/three.min.js`); le pose le dà `js/home.js` (`window.__ruota`). Senza WebGL resta la ruota in CSS.
+- I «Video» della home sono una giostra 3D (`js/giostra-video.js`, modello `modelli/lastra-video.bin` da `lastra.py -- video`), con dati e tutto schermo da `js/home.js` (`window.__video`) e lacca/neon in comune da `js/lastre3d.js` (`window.__lastre`). Senza WebGL resta il nastro.
+
 ## Area riservata e contenuti
 - Il cliente modifica foto, video e testi dall'area riservata (`area-riservata.html` + Worker Cloudflare in `worker/`), che salva i JSON in `data/` direttamente su GitHub: fai sempre `git pull` prima di lavorare.
 - I testi con `data-testo`, le foto con `data-slot` e le gallerie si cambiano nei JSON di `data/` (`testi.json`, `immagini.json`, `lavori.json`, `ruota.json`, `video.json`, `studio-home.json`), **non nell'HTML**: `scripts/genera_lavori.py` riscrive le pagine a ogni pubblicazione.

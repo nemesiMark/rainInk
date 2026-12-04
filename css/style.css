@@ -58,11 +58,19 @@ strong { color: var(--txt); font-weight: 600; }
 .wrap { width: min(1180px, 100% - 2 * clamp(16px, 4vw, 48px)); margin-inline: auto; }
 section { padding: clamp(5rem, 10vw, 7.5rem) 0; }
 .alt { background: linear-gradient(180deg, transparent, var(--bg2) 12%, var(--bg2) 88%, transparent); }
-/* Home: ogni sezione dopo la prima schermata si apre con un filo rosso al neon (proposta 16) */
+/* Home: ogni sezione dopo la prima schermata si apre con un filo rosso al neon (proposta 16), su fondo antracite */
 .home-page main > section:not(.hero) { background:
   linear-gradient(90deg, transparent, rgba(255, 90, 74, .7), transparent) top / 100% 1px no-repeat,
   radial-gradient(ellipse 50% 80px at 50% 0, rgba(255, 90, 74, .12), transparent) top / 100% 160px no-repeat,
-  var(--bg); }
+  linear-gradient(180deg, var(--bg), transparent 12%, transparent 88%, var(--bg)),
+  #222125; }
+/* sezioni della home più chiare (grigio antracite caldo, sopra e sotto sfuma nel nero); nei Lavori una luce soffusa dietro la lastra al centro */
+.home-page main > section#lavori { background-image:
+  linear-gradient(90deg, transparent, rgba(255, 90, 74, .7), transparent),
+  radial-gradient(ellipse 50% 80px at 50% 0, rgba(255, 90, 74, .12), transparent),
+  linear-gradient(180deg, var(--bg), transparent 12%, transparent 88%, var(--bg)),
+  radial-gradient(ellipse 55% 50% at 50% 58%, rgba(255, 240, 225, .1), transparent 70%);
+  background-size: 100% 1px, 100% 160px, auto, auto; background-position: top, top, 0 0, 0 0; background-repeat: no-repeat; }
 .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 4rem; flex-wrap: wrap; margin-bottom: 3rem; }
 .sec-head h2 { margin: 0; }
 .sec-head > p { max-width: 40ch; }
@@ -255,6 +263,18 @@ section { padding: clamp(5rem, 10vw, 7.5rem) 0; }
 .clip.va .clip-pl { opacity: 0; }
 @media (hover: hover) and (pointer: fine) { .nastro .clip { transition: transform .5s var(--ease); } .nastro .clip:hover { transform: scale(1.03); } }
 @media (max-width: 640px) { .nastro .clip { width: 46vw; } }
+/* giostra 3D dei video (js/giostra-video.js, dalla 6.32): lastre su un cerchio intero, quella davanti col video muto */
+.clips.gv-via { display: none; }
+.giostra-v { position: relative; }
+.gv-scena { position: relative; height: clamp(460px, 74vh, 760px); touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; border-radius: 14px; }
+.gv-scena canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.gv-scena.trascina { cursor: grabbing; }
+.gv-scena:focus-visible { outline: 2px solid var(--red2); outline-offset: -6px; }
+.gv-vid { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+#video .dots button::before { background: #4a4950; }
+#video .dots button[aria-current="true"]::before { background: var(--red2); }
+@media (max-width: 640px) { .gv-scena { height: clamp(340px, 112vw, 520px); } }
 @media (prefers-reduced-motion: reduce) {
   .clips.nastro { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .clip-copia { display: none; }
@@ -456,26 +476,46 @@ animation:insegna 7s infinite steps(1,end)}
 
 /* HOME: coverflow dei lavori (le foto le scrive scripts/genera_lavori.py; il movimento è in js/home.js) */
 #lavori { overflow-x: clip; }  /* la ruota 3D esce ai lati: su iPhone allargava la pagina (spazio nero a destra) */
+#lavori .dots button::before { background: #4a4950; }
 @supports not (overflow: clip) { #lavori { overflow-x: hidden; } }
 .wheel { --w: clamp(260px, 34vw, 480px); position: relative; height: calc(var(--w) * 1.25 + 110px); perspective: 1400px; perspective-origin: 50% 40%;
   cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
 .wheel.drag { cursor: grabbing; }
+/* lastre in 3D vero (js/lastre3d.js): la tela copre tutta la larghezza dello schermo, sopra le foto in HTML, che restano invisibili per tocchi e tastiera */
+.ruota-gl { position: absolute; top: -240px; left: 0; pointer-events: none; z-index: 2; }
+.wheel.gl3d .face { opacity: 0 !important; box-shadow: none !important; }
+.wheel.gl3d:focus-visible { outline: 2px solid var(--red2); outline-offset: 8px; border-radius: 14px; }
 .wheel:focus-visible .face.front { box-shadow: 0 0 0 3px var(--red2), 0 40px 80px -20px rgba(0, 0, 0, .95); }
 .ring3d { position: absolute; left: 50%; top: 0; width: var(--w); aspect-ratio: 4 / 5; margin-left: calc(var(--w) / -2); transform-style: preserve-3d; }
-.face { position: absolute; inset: 0; border-radius: 14px; background: var(--paper); backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .95); will-change: transform, opacity; }
-.face img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+/* ogni foto è una lastra laccata come le icone degli strumenti di Nemesi Web: cornice nera lucida intorno alla foto,
+   spessore sui fianchi (.lato, li aggiunge js/home.js; si vede solo quello rivolto verso chi guarda) e riflesso obliquo */
+.face { --b: calc(var(--w) * .024); --t: calc(var(--w) * .045); --r: 18px;
+  position: absolute; inset: 0; border-radius: var(--r); transform-style: preserve-3d;
+  background: linear-gradient(150deg, #3a3a42, #121216 38%, #08080a 70%, #24242b);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .06), 0 40px 80px -20px rgba(0, 0, 0, .9); will-change: transform, opacity; }
+.face img { position: absolute; inset: var(--b); width: calc(100% - 2 * var(--b)); height: calc(100% - 2 * var(--b)); border-radius: calc(var(--r) - var(--b) * .6);
+  object-fit: cover; pointer-events: none; -webkit-user-drag: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .6); }
 /* copia sfocata e velo scuro sopra la foto: cambia solo l'opacità (fluido, lo fa la scheda video) */
-.face .sf { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; will-change: opacity; }
+.face .sf { position: absolute; inset: var(--b); width: calc(100% - 2 * var(--b)); height: calc(100% - 2 * var(--b)); opacity: 0; pointer-events: none; will-change: opacity; }
 .face .ombra { position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: 0; pointer-events: none; will-change: opacity; }
-.face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, rgba(255, 255, 255, .12), transparent 40%, transparent 70%, rgba(0, 0, 0, .18)); }
+/* lacca: riflesso largo in alto a sinistra e filo di luce sul bordo */
+.face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .07) 22%, transparent 34%, transparent 64%, rgba(255, 255, 255, .05) 76%, rgba(0, 0, 0, .22));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+/* fianchi della lastra: strisce girate di 90° che vanno indietro dal bordo */
+.face .lato { position: absolute; top: calc(var(--r) * .5); bottom: calc(var(--r) * .5); width: var(--t); pointer-events: none;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: linear-gradient(90deg, #6a6a74, #2c2c33 35%, #17171b 75%, #3a3a42); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.face .lato.sx { left: 0; transform-origin: 0 50%; transform: rotateY(90deg); }
+.face .lato.dx { right: 0; transform-origin: 100% 50%; transform: rotateY(-90deg); background: linear-gradient(270deg, #6a6a74, #2c2c33 35%, #17171b 75%, #3a3a42); }
 .face.front { cursor: zoom-in; transition: box-shadow .3s var(--ease); }
 /* foto al centro: leggero contorno rosso col mouse sopra */
 @media (hover: hover) and (pointer: fine) {
   .face.front:hover { box-shadow: 0 0 0 1.5px rgba(255, 90, 74, .8), 0 0 28px rgba(255, 90, 74, .28), 0 40px 80px -20px rgba(0, 0, 0, .95); }
 }
 .wheel::after { content: ""; position: absolute; left: 50%; bottom: 28px; width: calc(var(--w) * 1.8); height: 40px; transform: translateX(-50%);
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .8), transparent 70%); pointer-events: none; }
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .65), transparent 70%); pointer-events: none; }
 .wbar { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 6px; }
 .wname { min-width: 240px; text-align: center; }
 .wname small { display: block; font: 500 13px var(--body); font-variant-numeric: tabular-nums; color: var(--mute); }
