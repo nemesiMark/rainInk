@@ -909,3 +909,10 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    lacca, neon e alone (window.__lastre); js/home.js passa dati e tutto schermo
                    (window.__video). style.css ?v=90, home.js ?v=18, lastre3d.js ?v=8,
                    giostra-video.js ?v=1.
+6.33 (04/12/2026)  Fondi più chiari in tutto il sito: le pagine passano dal quasi nero a un grigio
+                   carbone caldo (#232226), sezioni alternate e riquadri #2c2a2f, schede #343237,
+                   fili e bordi #45424a; le sezioni della home da #222125 a #3a383d. Il testo
+                   secondario è un po' più chiaro (#aaa59c) per restare ben leggibile. Schiariti
+                   allo stesso modo il menu del telefono, il riquadro «Prenota», la cornice della
+                   foto nello Studio e il colore della barra del browser (theme-color).
+                   style.css ?v=91.
