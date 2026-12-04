@@ -921,3 +921,22 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    secondario #bdb8ae per restare leggibile. Schiariti di pari passo menu del
                    telefono, riquadro «Prenota», cornice della foto nello Studio, filtro attivo
                    del portfolio e theme-color. style.css ?v=92.
+6.35 (04/12/2026)  Pagina di prova prova-onda.html (non collegata dal menu, fuori da sitemap e area
+                   riservata, noindex): lo sfondo è una griglia di cubetti 3D grigi che si alzano e si
+                   abbassano come un'onda, da soli; sotto il puntatore si forma una collinetta con una
+                   luce rossa e passando o toccando partono increspature ad anello. Le creste si
+                   accendono di rosso neon, più sui fianchi. Con «riduci movimento» l'onda va piano;
+                   senza WebGL resta lo sfondo grigio. Il cubetto smussato è fatto in Blender
+                   (scripts/blender/cubetto.py → modelli/cubetto.bin, stesso formato delle lastre);
+                   la griglia la disegna Three.js r147 con una sola InstancedMesh.
+                   La pagina contiene anche una copia del cubetto (base64), così funziona pure
+                   aperta col doppio clic (file://), dove il browser non lascia scaricare il .bin.
+6.36 (04/12/2026)  Lo sfondo a onda di pixel diventa lo sfondo di portfolio.html, con cubetti più
+                   piccoli (0,6 della prima prova: la griglia è più fitta, anche in prova-onda.html).
+                   Il codice passa da prova-onda.html a js/onda-pixel.js (in comune tra le due pagine;
+                   misura dei cubetti con data-scala sulla canvas). Nel portfolio un velo scuro
+                   sfumato dietro al titolo tiene leggibili i testi, il piè di pagina ha un fondo
+                   semitrasparente; con una foto o un video a schermo intero l'onda si ferma, e
+                   nell'anteprima dell'area riservata non parte. style.css ?v=93, onda-pixel.js ?v=1.
+6.37 (04/12/2026)  Onda di pixel: il rosso delle creste e la luce che segue il puntatore sono un rosso
+                   più scuro e profondo (meno neon acceso). onda-pixel.js ?v=2.

@@ -16,6 +16,7 @@ Dettagli completi in **LEGGIMI.txt**: leggilo prima di modifiche non banali.
 ## Ruota dei lavori in 3D
 - Le foto di «Lavori recenti» sono lastre 3D: modello Blender `scripts/blender/lastra.py` → `modelli/lastra.bin`, disegnate da `js/lastre3d.js` con Three.js r147 (`js/vendor/three.min.js`); le pose le dà `js/home.js` (`window.__ruota`). Senza WebGL resta la ruota in CSS.
 - I «Video» della home sono una giostra 3D (`js/giostra-video.js`, modello `modelli/lastra-video.bin` da `lastra.py -- video`), con dati e tutto schermo da `js/home.js` (`window.__video`) e lacca/neon in comune da `js/lastre3d.js` (`window.__lastre`). Senza WebGL resta il nastro.
+- Lo sfondo del portfolio è un'onda di cubetti 3D (`js/onda-pixel.js`, modello `modelli/cubetto.bin` da `scripts/blender/cubetto.py`; dentro il JS c'è anche una copia base64 del modello da rifare se cambia). Pagina di prova: `prova-onda.html`.
 
 ## Area riservata e contenuti
 - Il cliente modifica foto, video e testi dall'area riservata (`area-riservata.html` + Worker Cloudflare in `worker/`), che salva i JSON in `data/` direttamente su GitHub: fai sempre `git pull` prima di lavorare.

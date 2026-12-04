@@ -54,6 +54,16 @@ p + p { margin-top: 1rem; }
 strong { color: var(--txt); font-weight: 600; }
 .eyebrow { display: block; font: 500 .92rem/1.4 var(--body); color: var(--red2); margin-bottom: .7rem; }
 
+/* Sfondo a onda di pixel 3D (portfolio, dalla 6.36; js/onda-pixel.js): tela fissa dietro, un velo scuro sopra
+   per tenere leggibili i testi, contenuti sopra. Senza WebGL la tela resta trasparente e si vede il fondo grigio. */
+.con-onda #onda { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.con-onda #onda.pronta { opacity: 1; }
+.con-onda::before { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 70% 55% at 50% 22%, rgba(38, 37, 41, .62), rgba(38, 37, 41, .18) 70%, rgba(38, 37, 41, 0)); }
+.con-onda main, .con-onda .foot { position: relative; z-index: 2; }
+.con-onda .foot { background: rgba(43, 41, 46, .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.con-onda .work figcaption { text-shadow: 0 1px 2px rgba(20, 19, 22, .9), 0 0 12px rgba(20, 19, 22, .7); }
+
 /* ---------- Layout ---------- */
 .wrap { width: min(1180px, 100% - 2 * clamp(16px, 4vw, 48px)); margin-inline: auto; }
 section { padding: clamp(5rem, 10vw, 7.5rem) 0; }

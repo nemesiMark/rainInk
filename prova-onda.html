@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Prova – sfondo a onda di pixel · Rain Ink Tattoo</title>
+    <!-- Pagina di prova (6.35): non è nel menu, nella sitemap né nell'area riservata. -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#333136">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@700;800&amp;display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="images/comune/favicon.svg">
+    <style>
+        :root { --bg: #333136; --txt: #ebe3d2; --mute: #bdb8ae; --red: #d6342c; --red2: #ff5a4a; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+        body { font: 400 1.0625rem/1.6 Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; color: var(--txt);
+            background: radial-gradient(ellipse at 50% 30%, #45434a, var(--bg) 70%); overflow-x: hidden; }
+        /* lo sfondo a onda: tela fissa dietro a tutto */
+        #onda { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; opacity: 0; transition: opacity 1.2s ease; }
+        #onda.pronta { opacity: 1; }
+        main { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px;
+            pointer-events: none; }
+        .box { max-width: 620px; text-align: center; padding: clamp(2rem, 6vw, 3.5rem) clamp(1.5rem, 5vw, 3rem); border-radius: 24px;
+            width: 100%; background: rgba(36, 35, 39, .58); border: 1px solid rgba(255, 255, 255, .07);
+            -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55);
+            pointer-events: auto; }
+        .eyebrow { display: block; font-weight: 500; font-size: .92rem; color: #ff8a7d; margin-bottom: .8rem; letter-spacing: .02em; }
+        h1 { font: 800 clamp(2.4rem, 7vw, 4.4rem)/1 'Inter Tight', Inter, sans-serif; letter-spacing: -.03em; margin-bottom: 1.1rem;
+            text-shadow: 0 2px 30px rgba(0, 0, 0, .5); }
+        p { color: var(--mute); max-width: 46ch; margin: 0 auto 1.8rem; }
+        .btn { display: inline-block; padding: .95rem 1.6rem; border-radius: 999px; font-weight: 600; color: #fff; text-decoration: none;
+            background: linear-gradient(180deg, #d93a30, #b8261f); box-shadow: 0 0 0 1px rgba(255, 90, 74, .4), 0 10px 30px -8px rgba(214, 52, 44, .7);
+            transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:focus-visible { outline: 2px solid var(--red2); outline-offset: 3px; }
+    </style>
+</head>
+
+<body>
+    <canvas id="onda" aria-hidden="true"></canvas>
+    <main>
+        <div class="box">
+            <span class="eyebrow">Pagina di prova</span>
+            <h1>Onda di pixel</h1>
+            <p>Lo sfondo è una griglia di cubetti 3D modellati in Blender che si alzano e si abbassano come un'onda. Muovi il mouse o tocca lo schermo per increspare la superficie.</p>
+            <a class="btn" href="index.html">Torna al sito</a>
+        </div>
+    </main>
+
+    <script src="js/vendor/three.min.js?v=147"></script>
+    <script src="js/onda-pixel.js?v=2"></script>
+</body>
+
+</html>
