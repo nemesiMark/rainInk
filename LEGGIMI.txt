@@ -940,3 +940,7 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    nell'anteprima dell'area riservata non parte. style.css ?v=93, onda-pixel.js ?v=1.
 6.37 (04/12/2026)  Onda di pixel: il rosso delle creste e la luce che segue il puntatore sono un rosso
                    più scuro e profondo (meno neon acceso). onda-pixel.js ?v=2.
+6.38 (06/12/2026)  Onda di pixel: cubetti molto più piccoli (misura 0,3 invece di 0,6, griglia quattro
+                   volte più fitta) e di un grigio molto più scuro (#121114). L'onda, la collinetta sotto il
+                   puntatore e gli anelli restano grandi come prima (il codice li calcola in «unità
+                   d'onda», indipendenti dalla misura dei cubetti). onda-pixel.js ?v=4.

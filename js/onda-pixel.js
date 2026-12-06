@@ -1,6 +1,7 @@
 /* Rain Ink — sfondo a onda di pixel (dalla 6.35; prova-onda.html e, dalla 6.36, portfolio.html).
    Basta una <canvas id="onda" aria-hidden="true"> nella pagina e, prima di questo file, js/vendor/three.min.js.
-   Facoltativo: data-scala sulla canvas = misura dei cubetti (1 = quelli della prima prova; predefinito 0,6).
+   Facoltativo: data-scala sulla canvas = misura dei cubetti (1 = quelli della prima prova; predefinito 0,3).
+   L'onda e il puntatore lavorano in «unità d'onda» (U = 0,6): cambiando la misura dei cubetti l'onda resta grande uguale.
    Il cubetto è fatto in Blender (scripts/blender/cubetto.py → modelli/cubetto.bin); qui Three.js ne disegna
    una griglia (InstancedMesh) e a ogni fotogramma sposta in alto o in basso ogni cubetto secondo:
    - un'onda che si muove da sola (somma di tre onde lente);
@@ -14,7 +15,8 @@
   try { renderer = new THREE.WebGLRenderer({ canvas: tela, antialias: true, powerPreference: 'high-performance' }); }
   catch (e) { return; }
 
-  var S = parseFloat(tela.getAttribute('data-scala')) || 0.6;   // misura dei cubetti: la griglia lavora in «celle», il gruppo la rimpicciolisce
+  var S = parseFloat(tela.getAttribute('data-scala')) || 0.3;   // misura dei cubetti: la griglia lavora in «celle», il gruppo la rimpicciolisce
+  var U = 0.6, K = S / U;                                      // unità d'onda (la misura della 6.36) e celle → unità d'onda
   var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FONDO = 0x333136;
   renderer.outputEncoding = THREE.sRGBEncoding;
@@ -44,7 +46,7 @@
   }
 
   /* materiale grigio satinato con il neon rosso aggiunto nello shader (attributo aLuce per ogni cubetto) */
-  var mat = new THREE.MeshStandardMaterial({ color: 0x37353b, roughness: 0.4, metalness: 0.12 });
+  var mat = new THREE.MeshStandardMaterial({ color: 0x121114, roughness: 0.4, metalness: 0.12 });
   mat.onBeforeCompile = function (s) {
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nattribute float aLuce;\nvarying float vLuce;')
@@ -74,14 +76,14 @@
       minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z);
     });
     minZ = Math.max(minZ, -50);                             // oltre la nebbia non serve
-    var x0 = Math.floor(minX / S) - 3, x1 = Math.ceil(maxX / S) + 3, z0 = Math.floor(minZ / S) - 2, z1 = Math.ceil(maxZ / S) + 5;
+    var x0 = Math.floor(minX / S) - 6, x1 = Math.ceil(maxX / S) + 6, z0 = Math.floor(minZ / S) - 4, z1 = Math.ceil(maxZ / S) + 10;
     // in lontananza la vista si allarga: si tengono solo le celle dentro il trapezio visto, più un margine
     var nuove = [];
     for (var z = z0; z <= z1; z++) for (var x = x0; x <= x1; x++) {
       p.set(x * S, 0, z * S).project(cam);
       if (Math.abs(p.x) < 1.12 && p.y > -1.25 && p.y < 1.2) nuove.push([x, z]);
     }
-    if (nuove.length > 12000) nuove.length = 12000;
+    if (nuove.length > 24000) nuove.length = 24000;
 
     if (griglia) { gruppo.remove(griglia); griglia.dispose(); }
     celle = nuove; N = celle.length;
@@ -95,13 +97,13 @@
     gruppo.add(griglia);
   }
 
-  /* puntatore (in celle): punto sul piano, collinetta che lo segue morbida e increspature ad anello */
+  /* puntatore (in unità d'onda): punto sul piano, collinetta che lo segue morbida e increspature ad anello */
   var punta = new THREE.Vector3(0, 0, -100), segue = new THREE.Vector3(0, 0, -100), presenza = 0, voglia = 0;
   var anelli = [], ultimo = null, rcP = new THREE.Raycaster(), pianoP = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   function sulPiano(e) {
     rcP.setFromCamera({ x: e.clientX / window.innerWidth * 2 - 1, y: -(e.clientY / window.innerHeight) * 2 + 1 }, cam);
     var q = rcP.ray.intersectPlane(pianoP, new THREE.Vector3());
-    return q && q.divideScalar(S);
+    return q && q.divideScalar(U);
   }
   function anello(q, forza) { anelli.push({ x: q.x, z: q.z, t: tempo, f: forza }); if (anelli.length > 14) anelli.shift(); }
   window.addEventListener('pointermove', function (e) {
@@ -114,7 +116,7 @@
   document.documentElement.addEventListener('pointerleave', function () { voglia = 0; });
   window.addEventListener('blur', function () { voglia = 0; });
 
-  /* l'altezza di ogni cubetto (in celle) */
+  /* l'altezza dell'onda in un punto (in unità d'onda) */
   var tempo = 0, prima = performance.now(), vel = calmo ? 0.25 : 1;
   function altezza(x, z, t) {
     var y = 0.55 * Math.sin(x * 0.32 + t * 0.9)
@@ -142,13 +144,13 @@
 
     var arr = griglia.instanceMatrix.array, l = luce.array;
     for (var i = 0; i < N; i++) {
-      var y = altezza(celle[i][0], celle[i][1], tempo);
-      arr[i * 16 + 13] = y;
+      var y = altezza(celle[i][0] * K, celle[i][1] * K, tempo);
+      arr[i * 16 + 13] = y / K;                              // da unità d'onda a celle
       var c = (y - 0.55) / 1.1; c = c < 0 ? 0 : c > 1 ? 1 : c;   // si accendono solo le creste
       l[i] = c * c * (3 - 2 * c);
     }
     griglia.instanceMatrix.needsUpdate = true; luce.needsUpdate = true;
-    rossa.position.set(segue.x * S, 3.2 * S + 1, segue.z * S); rossa.intensity = 0.6 + 2.2 * presenza;
+    rossa.position.set(segue.x * U, 3.2 * U + 1, segue.z * U); rossa.intensity = 0.6 + 2.2 * presenza;
     renderer.render(scena, cam);
   }
 
