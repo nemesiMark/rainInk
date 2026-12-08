@@ -508,6 +508,15 @@
     "testo": "Alcuni lavori scelti. Scorri le foto e tocca quella al centro per vederla a tutto schermo."
   },
   {
+    "id": "index-t044",
+    "pagina": "index.html",
+    "sezione": "Lavori recenti",
+    "descrizione": "Testo cliccabile sotto la frase (testo e link)",
+    "tipo": "testo",
+    "testo": "Guarda tutto il portfolio",
+    "link": "portfolio.html"
+  },
+  {
     "id": "index-t006",
     "pagina": "index.html",
     "sezione": "Lavori recenti",
@@ -539,6 +548,15 @@
     "descrizione": "Paragrafo",
     "tipo": "testo",
     "testo": "Le sedute in studio e i lavori finiti, visti da vicino. Tocca un video per guardarlo a tutto schermo, con l'audio."
+  },
+  {
+    "id": "index-t045",
+    "pagina": "index.html",
+    "sezione": "Video",
+    "descrizione": "Testo cliccabile sotto la frase (testo e link)",
+    "tipo": "testo",
+    "testo": "Guarda tutto il portfolio",
+    "link": "portfolio.html"
   },
   {
     "id": "index-t010",

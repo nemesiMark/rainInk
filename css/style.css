@@ -121,6 +121,7 @@ body.fondo-nero { background: #070709; }
 .sec-head > p { max-width: 40ch; }
 #lavori .sec-head, #video .sec-head { flex-direction: column; align-items: flex-start; gap: 1rem; }  /* frase sotto il titolo (6.52) */
 .sec-head.vetro { width: fit-content; max-width: 100%; }  /* pannello di vetro grande quanto il testo (6.66) */
+#video .sec-head { position: relative; z-index: 1; }  /* la scena dei video sale sotto il pannello: il pannello resta sopra (6.67) */
 
 /* ---------- Pulsanti e link ---------- */
 .btn {

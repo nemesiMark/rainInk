@@ -1153,3 +1153,12 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
 6.66 (08/12/2026)  Home: le intestazioni di «Lavori recenti» e «Video» (occhiello, titolo e frase) stanno in un
                    pannello di vetro trasparente come i contatti e «Lo studio» (classe .vetro; il pannello è largo
                    quanto il testo: .sec-head.vetro). style.css ?v=112.
+
+6.67 (08/12/2026)  Home, «Video»: tolto lo spazio vuoto tra il pannello dell'intestazione e la giostra. Le lastre ora
+                   partono subito sotto il pannello come le foto di «Lavori recenti»: js/giostra-video.js calcola dove
+                   cade la cima delle lastre e alza la scena di quel tanto (anche sul telefono); il pannello resta
+                   sopra la scena (#video .sec-head con z-index). giostra-video.js ?v=5, style.css ?v=113.
+
+6.68 (08/12/2026)  Home: nei pannelli di «Lavori recenti» e «Video», sotto la frase, il link «Guarda tutto il
+                   portfolio» (portfolio.html). Testi modificabili dall'area riservata: index-t044 e index-t045 in
+                   data/testi.json.

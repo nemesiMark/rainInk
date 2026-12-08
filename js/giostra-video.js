@@ -155,6 +155,12 @@ function monta(geo) {
     cam.fov = 2 * Math.atan(H / (2 * u * DC)) * 180 / Math.PI; cam.aspect = W / H;
     cam.position.set(0, CY, RG + DC); cam.lookAt(0, LY, 0);
     cam.updateProjectionMatrix();
+    cam.updateMatrixWorld();
+    // la cima delle lastre (davanti e dietro) sta a qualche decina di pixel dal bordo della scena: si alza la scena
+    // di quel tanto, così le lastre partono subito sotto l'intestazione, come le foto di «Lavori recenti» (6.67)
+    var su = Math.max(new T.Vector3(0, .53, RG).project(cam).y, new T.Vector3(0, .53, -RG).project(cam).y);
+    var cima = Math.max(0, (1 - su) / 2 * H);
+    scena.style.marginTop = -Math.round(cima) + 'px';
   }
   misura();
   if (window.ResizeObserver) new ResizeObserver(misura).observe(scena); else addEventListener('resize', misura);
