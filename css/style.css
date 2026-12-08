@@ -54,15 +54,16 @@ p + p { margin-top: 1rem; }
 strong { color: var(--txt); font-weight: 600; }
 .eyebrow { display: block; font: 500 .92rem/1.4 var(--body); color: var(--red2); margin-bottom: .7rem; }
 
-/* Sfondo a onda di pixel 3D (portfolio, dalla 6.36; js/onda-pixel.js): tela fissa dietro, un velo scuro sopra
+/* Sfondo «galleria buia» del portfolio (dalla 6.42; js/galleria.js): tela fissa dietro, un velo scuro sopra
    per tenere leggibili i testi, contenuti sopra. Senza WebGL la tela resta trasparente e si vede il fondo grigio. */
-.con-onda #onda { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
-.con-onda #onda.pronta { opacity: 1; }
-.con-onda::before { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(ellipse 70% 55% at 50% 22%, rgba(38, 37, 41, .62), rgba(38, 37, 41, .18) 70%, rgba(38, 37, 41, 0)); }
-.con-onda main, .con-onda .foot { position: relative; z-index: 2; }
-.con-onda .foot { background: rgba(43, 41, 46, .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.con-onda .work figcaption { text-shadow: 0 1px 2px rgba(20, 19, 22, .9), 0 0 12px rgba(20, 19, 22, .7); }
+.con-galleria #galleria { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: 0; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.con-galleria #galleria.pronta { opacity: 1; }
+.con-galleria::before { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 60% 42% at 50% 20%, rgba(20, 19, 22, .55), rgba(20, 19, 22, 0) 75%); }
+.con-galleria main, .con-galleria .foot { position: relative; z-index: 2; }
+.con-galleria .foot { background: rgba(30, 29, 33, .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.con-galleria .filters { background: rgba(43, 41, 46, .78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.con-galleria .work figcaption { text-shadow: 0 1px 2px rgba(20, 19, 22, .9), 0 0 12px rgba(20, 19, 22, .7); }
 
 /* ---------- Layout ---------- */
 .wrap { width: min(1180px, 100% - 2 * clamp(16px, 4vw, 48px)); margin-inline: auto; }
@@ -230,27 +231,41 @@ section { padding: clamp(5rem, 10vw, 7.5rem) 0; }
 .seg-thumb { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 10px; background: linear-gradient(180deg, #2c2c33, #1b1b20); box-shadow: 0 1px 0 rgba(255, 255, 255, .08) inset, 0 3px 0 #050506; transition: transform 350ms var(--ease), width 350ms var(--ease); }
 .filters:not(.has-thumb) button[aria-pressed="true"] { background: #4e4c52; }
 
-.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem 1.4rem; }
-.work button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; }
-.work .ph { aspect-ratio: 4 / 5; transition: transform 400ms var(--ease), box-shadow 400ms var(--ease), filter 900ms var(--ease); }
-.work .ph img { transition: transform 700ms var(--ease); }
-/* PARETE AL NEON: le foto si accendono una alla volta quando arrivano in vista, con il bagliore
-   rosso della scritta Rain Ink; col mouse sopra la foto si ingrandisce e il neon si accende di più */
-.work.acceso .ph, html:not(.js) .work .ph { box-shadow: 0 0 0 1px rgba(214, 52, 44, .75), 0 0 26px rgba(214, 52, 44, .4), 0 0 70px rgba(214, 52, 44, .15), 0 30px 60px -24px rgba(0, 0, 0, .9); }
-.js .work:not(.acceso) .ph { filter: brightness(.25) saturate(0); box-shadow: 0 0 0 1px rgba(214, 52, 44, 0), 0 30px 60px -24px rgba(0, 0, 0, .9); }
-@media (hover: hover) and (pointer: fine) {
-  .work button:hover .ph { transform: scale(1.035); box-shadow: 0 0 0 2px #ff4a3d, 0 0 34px rgba(255, 74, 61, .7), 0 0 110px rgba(214, 52, 44, .35), 0 30px 60px -24px rgba(0, 0, 0, .9); }
-  .work button:hover .ph img { transform: scale(1.14); }
-}
-/* il titolo sta dentro la foto, in basso, su una sfumatura scura (come i video della Home) */
-.work { position: relative; }
-.work .ph::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(transparent 58%, rgba(0, 0, 0, .82)); }
-.work figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
-  padding: 0 1.1rem 1rem; font-size: .92rem; color: rgba(255, 255, 255, .78); text-shadow: 0 1px 6px #000; pointer-events: none; transition: transform 300ms var(--ease); }
+/* Portfolio: LASTRE (dalla 6.42). Ogni foto è una lastra nera laccata, come nella ruota della home: cornice sottile
+   con lo spigolo che prende luce in alto e un filo di neon rosso intorno. Col mouse la lastra si inclina verso il
+   puntatore (js/script.js scrive --rx, --ry, --gx, --gy, --px, --py), la foto dentro si sposta appena in profondità,
+   un riflesso lucido segue il puntatore e il titolo sale con una lineetta rossa. Le foto si accendono una alla volta
+   quando arrivano in vista (classe .acceso). */
+@property --lu { syntax: "<number>"; inherits: true; initial-value: 0; }
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.6rem; }
+.work { position: relative; --lu: 0; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
+  transition: transform 650ms var(--ease), --lu 450ms ease; }
+.work.inclina { transition: transform 140ms linear, --lu 450ms ease; }
+.work button { display: block; width: 100%; padding: 0; border: 0; border-radius: 16px; background: none; text-align: left; cursor: zoom-in; }
+.work .ph { aspect-ratio: 4 / 5; border-radius: 16px; background: #0d0d10; transition: box-shadow 450ms var(--ease), filter 900ms var(--ease); }
+.work .ph img { transform: translate(var(--px, 0px), var(--py, 0px)) scale(var(--zi, 1.001)); transition: transform 700ms var(--ease); }
+.work.inclina .ph img { transition: transform 160ms linear; }
+/* la cornice laccata: spigolo chiaro in alto, corpo nero, filo scuro dove comincia la foto */
+.work .ph::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .2), inset 0 -1px 0 rgba(255, 255, 255, .05), inset 0 0 0 7px #121215, inset 0 0 0 8.5px rgba(0, 0, 0, .7), inset 0 0 0 9.5px rgba(255, 255, 255, .06); }
+/* sfumatura per il titolo e riflesso lucido che segue il puntatore */
+.work .ph::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, calc(.2 * var(--lu))), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(transparent 56%, rgba(0, 0, 0, .84)); }
+/* PARETE AL NEON: un filo rosso sottile, che si accende di più col mouse sopra */
+.work.acceso .ph, html:not(.js) .work .ph { box-shadow: 0 0 0 1px rgba(214, 52, 44, .6), 0 0 16px rgba(214, 52, 44, .22), 0 28px 50px -22px rgba(0, 0, 0, .95); }
+.js .work:not(.acceso) .ph { filter: brightness(.25) saturate(0); box-shadow: 0 0 0 1px rgba(214, 52, 44, 0), 0 28px 50px -22px rgba(0, 0, 0, .95); }
+.work figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
+  padding: 0 1.35rem 1.25rem; font-size: .92rem; color: rgba(255, 255, 255, .78); text-shadow: 0 1px 6px #000; pointer-events: none; transition: transform 450ms var(--ease); }
 .work figcaption b { color: #fff; font-weight: 600; }
-.work figcaption { transform-origin: 50% 100%; }
-@media (hover: hover) and (pointer: fine) { .work button:hover + figcaption { transform: scale(1.035); } }
+.work figcaption b::after { content: ""; display: block; width: 0; height: 2px; margin-top: .45rem; border-radius: 2px; background: #ff4a3d;
+  box-shadow: 0 0 10px rgba(255, 74, 61, .7); transition: width 450ms var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .work:hover { --sc: 1.03; --lu: 1; --zi: 1.07; }
+  .work:hover .ph { box-shadow: 0 0 0 1px #ff4a3d, 0 0 22px rgba(255, 74, 61, .45), 0 0 60px rgba(214, 52, 44, .16), 0 44px 70px -28px rgba(0, 0, 0, .95); }
+  .work:hover figcaption { transform: translateY(-6px); }
+  .work:hover figcaption b::after { width: 2.4rem; }
+}
 .work.is-video button { cursor: pointer; }
 /* pulsante play sulle copertine dei video */
 .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;

@@ -57,8 +57,12 @@ js/gocce.js              Solo home: sfondo a gocce d'inchiostro 3D da «Lavori r
                          (modelli/goccia.bin, modelli/colline.bin)
 js/inchiostro.js         Solo studio.html: sfondo «inchiostro nell'acqua» (vedi 6.40); usa la
                          goccia di modelli/goccia.bin e js/lastre3d.js
-js/pelle.js              Solo cura-del-tatuaggio.html: sfondo «pelle che guarisce» (vedi 6.40);
-                         modello da scripts/blender/cellule.py (modelli/cellule.bin)
+js/pelle.js              Solo cura-del-tatuaggio.html: sfondo «pelle che guarisce», pelle
+                         realistica come in una macrofoto (vedi 6.42); tutto nello shader
+js/galleria.js           Solo portfolio.html: sfondo «galleria buia» con fasci di luce e
+                         pulviscolo (vedi 6.42)
+js/onda-pixel.js         Solo prova-onda.html (pagina di prova): l'onda di cubetti che stava
+                         nel portfolio fino alla 6.41
 js/mappa.js              Mappa animata di «Dove siamo» (vedi DOVE SIAMO)
 js/cookie.js             Barra dei cookie e «Gestione cookie» nel footer
 js/vendor/maplibre/      MapLibre 5.6.0 (licenza BSD), la libreria delle mappe; si carica
@@ -1013,3 +1017,27 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    e dal basso entra acqua ferma) e resta stabile anche dopo minuti. Gocce più frequenti:
                    una ogni 1,6-3 secondi (prima 4,5-8); l'inchiostro svanisce un po' prima per non
                    riempire la vasca. inchiostro.js ?v=2.
+6.42 (08/12/2026)  Portfolio e Cura del tatuaggio rifatti:
+                   - Portfolio, nuovo sfondo «galleria buia» (js/galleria.js, al posto dell'onda di cubetti):
+                     una sala scura vista verso la parete di fondo; dal soffitto scendono fasci di luce (quasi
+                     tutti caldi, qualcuno rosso neon, ogni tanto uno che sfarfalla) che attraversano una
+                     foschia leggera, fanno pozze di luce sul muro e accendono il pulviscolo. Ondeggiano piano;
+                     quelli vicini al puntatore si girano verso di lui (sul telefono dopo un tocco). Scorrendo
+                     si cammina lungo la parete e i fasci passano di lato. La foschia è calcolata a metà
+                     risoluzione e poi stesa sullo schermo; il pulviscolo è a piena risoluzione.
+                   - Portfolio, riquadri delle foto come lastre laccate (come la ruota della home): cornice
+                     nera sottile con lo spigolo chiaro in alto, filo di neon rosso più sottile. Col mouse la
+                     lastra si inclina verso il puntatore, la foto dentro si sposta appena in profondità, un
+                     riflesso lucido segue il puntatore e il titolo sale con una lineetta rossa (js/script.js,
+                     solo con mouse e senza «riduci movimento»). Spazi tra le foto un po' più larghi.
+                   - Cura del tatuaggio, sfondo «pelle che guarisce» rifatto da capo (js/pelle.js): niente più
+                     cellule 3D (tolti scripts/blender/cellule.py e modelli/cellule.bin) ma pelle vera come in
+                     una macrofoto, con luce radente che segue il puntatore: pieghe sottili che si incrociano a
+                     rombi, pori, peli fuori dalla zona rasata, fuori fuoco in alto e in basso. Il tatuaggio è
+                     fine line: goccia a doppia linea con ombreggiatura a puntini, cerchio di punti, arco e tre
+                     punti, inchiostro sotto la pelle e appena sfumato. Lungo la timeline: giorno 0 pelle rossa
+                     e gonfia sotto la pellicola lucida; giorni 1-3 lucida di crema; giorni 4-14 pelle secca e
+                     pellicine che si alzano e se ne vanno; giorni 15-30 velo lattiginoso; «Per sempre» luce
+                     calda di sole che gira. La grana si calcola una volta sola all'avvio in tessere che si
+                     ripetono senza giunte. La pagina carica ora js/vendor/three.min.js invece di lastre3d.js.
+                   style.css ?v=96 e script.js ?v=29 (tutte le pagine), galleria.js ?v=1, pelle.js ?v=2.

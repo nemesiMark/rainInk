@@ -158,6 +158,30 @@ function portfolio() {
     works.forEach(function (w) { neon.observe(w); });
   }
 
+  /* LASTRE: col mouse la foto si inclina verso il puntatore, con il riflesso che lo segue (misure in css/style.css) */
+  if (canAnimate && matchMedia('(hover: hover) and (pointer: fine)').matches) works.forEach(function (w) {
+    var bt = w.querySelector('button'), r = null, y0 = 0, ev = null, raf = 0;
+    if (!bt) return;
+    var muovi = function () {
+      raf = 0; if (!ev || !r) return;
+      var x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top + (window.scrollY - y0)) / r.height - .5;
+      x = Math.max(-.5, Math.min(.5, x)); y = Math.max(-.5, Math.min(.5, y));
+      var st = w.style;
+      st.setProperty('--rx', (-y * 9).toFixed(2) + 'deg'); st.setProperty('--ry', (x * 11).toFixed(2) + 'deg');
+      st.setProperty('--gx', ((x + .5) * 100).toFixed(1) + '%'); st.setProperty('--gy', ((y + .5) * 100).toFixed(1) + '%');
+      st.setProperty('--px', (-x * 12).toFixed(1) + 'px'); st.setProperty('--py', (-y * 12).toFixed(1) + 'px');
+    };
+    bt.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      r = w.getBoundingClientRect(); y0 = window.scrollY; w.classList.add('inclina');
+    });
+    bt.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; ev = e; if (!r) { r = w.getBoundingClientRect(); y0 = window.scrollY; } if (!raf) raf = requestAnimationFrame(muovi); });
+    bt.addEventListener('pointerleave', function () {
+      ev = null; r = null; w.classList.remove('inclina');
+      ['--rx', '--ry', '--px', '--py'].forEach(function (k) { w.style.removeProperty(k); });
+    });
+  });
+
   function openLb(w) {
     var list = works.filter(function (x) { return !x.hidden; }), i = list.indexOf(w), last = document.activeElement;
     var lb = document.createElement('div');
