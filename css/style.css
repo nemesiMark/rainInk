@@ -393,8 +393,8 @@ body.fondo-nero { background: #070709; }
 /* Cura del tatuaggio: la linea si riempie scorrendo */
 .timeline { position: relative; list-style: none; max-width: 900px; margin: 0 auto; padding-left: 3rem; }
 .timeline::before, .timeline::after { content: ''; position: absolute; left: 7px; top: 0; width: 2px; border-radius: 2px; }
-.timeline::before { bottom: 0; background: var(--line); }
-.timeline::after { height: calc(var(--p, 1) * 100%); background: var(--red2); box-shadow: 0 0 12px rgba(255, 90, 74, .6); }
+.timeline::before { bottom: -3px; background: var(--line); }   /* -3px: la linea tocca il bordo curvo del riquadro «Quando chiamare un medico» (dalla 6.57) */
+.timeline::after { height: calc(var(--p, 1) * (100% + 3px)); background: var(--red2); box-shadow: 0 0 12px rgba(255, 90, 74, .6); }
 .timeline > li { position: relative; padding-bottom: 3.5rem; }
 .timeline > li::before { content: ''; position: absolute; left: calc(-3rem + 1px); top: .3rem; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid #3a3a42; transition: background-color 300ms ease, border-color 300ms ease, transform 300ms var(--ease); }
 .timeline > li.on::before { background: var(--red2); border-color: var(--red2); transform: scale(1.2); }

@@ -1098,3 +1098,10 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    Il colore era già #070709 ma Three.js (r147, modo «legacy») lo trattava come lineare e lo schiariva
                    in grigio; ora js/onda-pixel.js converte colore dei cubetti e nebbia in lineare. onda-pixel.js ?v=8
                    (cura-del-tatuaggio.html e prova-onda.html).
+
+6.56 (08/12/2026)  Portfolio, «Manica a colori»: nuova foto images/lavori/tatuaggio-14-manica-a-colori-2.jpg (1200×1600)
+                   al posto della vecchia (data/lavori.json, portfolio.html rigenerato). La vecchia
+                   tatuaggio-14-manica-a-colori.jpg resta nella cartella, non più usata.
+
+6.57 (08/12/2026)  «Cura del tatuaggio»: la linea della guida (grigia e rossa) scende di 3px e ora tocca il bordo curvo
+                   del riquadro «Quando chiamare un medico» invece di fermarsi poco sopra. style.css ?v=108.
