@@ -52,7 +52,7 @@ var FRAG = {
     'void main() {',
     '  vec2 c = vUv - uDt * texture2D( uVel, vUv ).xy * uTexVel;',
     '  vec4 r = texture2D( uSrc, c ) / ( 1. + uPerdita * uDt );',
-    '  if ( uPeso == 0. ) r *= step( 0., c.y ) * step( c.y, 1. );       // da sopra e da sotto entra acqua pulita',
+    '  r *= step( 0., c.y ) * step( c.y, 1. );                         // da sopra e da sotto entra acqua pulita e ferma',
     '  if ( uPeso > 0. ) { vec4 d = texture2D( uTinta, vUv ); r.y -= uDt * uPeso * min( d.x + d.y, 1.2 ); r.xy += uSpinta; }',
     '  gl_FragColor = r;',
     '}'
@@ -66,13 +66,13 @@ var FRAG = {
   ].join('\n'),
   /* rinforza i vortici piccoli: è quello che fa arricciare le nuvole */
   ricciolo: TESTA + [
-    'uniform sampler2D uVel, uRot; uniform float uForza, uDt;',
+    'uniform sampler2D uVel, uRot; uniform float uForza, uDt, uMax;',
     'void main() {',
     '  float L = texture2D( uRot, vL ).x, R = texture2D( uRot, vR ).x, T = texture2D( uRot, vT ).x, B = texture2D( uRot, vB ).x, C = texture2D( uRot, vUv ).x;',
     '  vec2 f = .5 * vec2( abs( T ) - abs( B ), abs( R ) - abs( L ) );',
     '  f /= length( f ) + .0001; f *= uForza * C; f.y *= -1.;',
     '  vec2 v = texture2D( uVel, vUv ).xy + f * uDt;',
-    '  gl_FragColor = vec4( clamp( v, -800., 800. ), 0., 1. );',
+    '  gl_FragColor = vec4( clamp( v, -uMax, uMax ), 0., 1. );',
     '}'
   ].join('\n'),
   /* quanto la corrente si apre o si stringe; i lati della vasca sono pareti, sopra e sotto l'acqua continua */
@@ -277,7 +277,7 @@ function monta(parti) {
   function passo(dt) {
     var dentro = sezione();
     limpida += ((dentro === 3 ? 1 : 0) - limpida) * (1 - Math.exp(-dt * 1.2));
-    if (limpida < .4) { prossima -= dt; if (prossima <= 0) { nuova(); prossima = 4.5 + r() * 3.5; } }
+    if (limpida < .4) { prossima -= dt; if (prossima <= 0) { nuova(); prossima = 1.6 + r() * 1.4; } }
     else prossima = Math.min(prossima, 1.2);                        // tornando su, la prossima goccia arriva presto
 
     /* scorrendo, l'acqua si sposta appena (un decimo della pagina) */
@@ -293,15 +293,15 @@ function monta(parti) {
     dx = dy = 0;
 
     uni(M.vortice, { uVel: vel.l.texture }); passa(M.vortice, rot, txS);
-    uni(M.ricciolo, { uVel: vel.l.texture, uRot: rot.texture, uForza: 22, uDt: dt }); passa(M.ricciolo, vel.s, txS); vel.scambia();
+    uni(M.ricciolo, { uVel: vel.l.texture, uRot: rot.texture, uForza: 14, uDt: dt, uMax: 90 }); passa(M.ricciolo, vel.s, txS); vel.scambia();
     uni(M.divergenza, { uVel: vel.l.texture }); passa(M.divergenza, div, txS);
     uni(M.moltiplica, { uSrc: pres.l.texture, uK: .8 }); passa(M.moltiplica, pres.s, txS); pres.scambia();
     uni(M.pressione, { uDiv: div.texture, uPres: pres.l.texture });
     for (var i = 0; i < GIRI; i++) { M.pressione.uniforms.uPres.value = pres.l.texture; passa(M.pressione, pres.s, txS); pres.scambia(); }
     uni(M.gradiente, { uPres: pres.l.texture, uVel: vel.l.texture }); passa(M.gradiente, vel.s, txS); vel.scambia();
-    uni(M.trasporta, { uVel: vel.l.texture, uSrc: vel.l.texture, uTinta: tinta.l.texture, uTexVel: txS, uDt: dt, uPerdita: .3, uPeso: 4.5, uSpinta: spinta });
+    uni(M.trasporta, { uVel: vel.l.texture, uSrc: vel.l.texture, uTinta: tinta.l.texture, uTexVel: txS, uDt: dt, uPerdita: 1.1, uPeso: 4.5, uSpinta: spinta });
     passa(M.trasporta, vel.s, txS); vel.scambia();
-    uni(M.trasporta, { uVel: vel.l.texture, uSrc: tinta.l.texture, uPerdita: .05 + 1.6 * limpida, uPeso: 0 });
+    uni(M.trasporta, { uVel: vel.l.texture, uSrc: tinta.l.texture, uPerdita: .1 + 1.6 * limpida, uPeso: 0 });
     passa(M.trasporta, tinta.s, txT); tinta.scambia();
   }
   function disegna(dt) {

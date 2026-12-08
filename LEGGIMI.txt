@@ -1007,3 +1007,9 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    poi aumentare il ?v= di cellule.bin in js/pelle.js.
                    style.css ?v=95 (tutte le pagine), lastre3d.js ?v=8 anche in studio.html e
                    cura-del-tatuaggio.html, inchiostro.js ?v=1, pelle.js ?v=1.
+6.41 (08/12/2026)  «Lo studio», sfondo a inchiostro: dopo le prime gocce l'acqua si agitava sempre di più
+                   (la corrente arrivava al massimo e strappava l'inchiostro in briciole): ora l'acqua si
+                   calma da sola (più attrito, ricciolo più leggero, velocità massima più bassa, dall'alto
+                   e dal basso entra acqua ferma) e resta stabile anche dopo minuti. Gocce più frequenti:
+                   una ogni 1,6-3 secondi (prima 4,5-8); l'inchiostro svanisce un po' prima per non
+                   riempire la vasca. inchiostro.js ?v=2.
