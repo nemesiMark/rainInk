@@ -1061,3 +1061,6 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    sia il fondo della pagina sia quello dello sfondo a gocce (FONDO in js/gocce.js, anche per la
                    nebbia in cui sfumano le gocce lontane). Il footer resta grigio semitrasparente.
                    style.css ?v=100 (tutte le pagine), gocce.js ?v=2.
+6.48 (08/12/2026)  Home, giostra dei video: inquadratura più bassa, quasi frontale (camera ad altezza 0,4 invece di
+                   0,9, punto guardato -0,15 invece di -0,32); i video restano grandi uguale, anelli e gocce a
+                   terra si vedono più di taglio. giostra-video.js ?v=3.
