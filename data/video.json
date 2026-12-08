@@ -1,5 +1,10 @@
 [
   {
+    "foto": "images/lavori/video-06-donna-con-lanterna.jpg",
+    "titolo": "Donna con lanterna",
+    "video": "video/video-06-donna-con-lanterna.mp4"
+  },
+  {
     "foto": "images/lavori/video-01-una-seduta-in-studio.jpg",
     "titolo": "Una seduta in studio",
     "video": "video/video-01-una-seduta-in-studio.mp4"
@@ -23,11 +28,6 @@
     "foto": "images/lavori/video-05-nastro-rosso-e-onde.jpg",
     "titolo": "Nastro rosso e onde",
     "video": "video/video-05-nastro-rosso-e-onde.mp4"
-  },
-  {
-    "foto": "images/lavori/video-06-donna-con-lanterna.jpg",
-    "titolo": "Donna con lanterna",
-    "video": "video/video-06-donna-con-lanterna.mp4"
   },
   {
     "foto": "images/lavori/video-07-manica-a-colori-completa.jpg",
