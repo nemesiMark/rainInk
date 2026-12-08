@@ -737,21 +737,19 @@ animation:insegna 7s infinite steps(1,end)}
   .lb3d img { max-width: min(calc(100vw - 2 * 330px), 1100px); max-height: 88svh; }
 }
 @media (max-width: 700px) {
-  /* telefono (6.53): scritte in alto a sinistra, a lato della X senza finirci sotto; foto centrata; frecce in basso */
-  .lb3d { place-items: start center; }
-  .lb3d figure { width: 100%; padding: 16px 16px 0; box-sizing: border-box; align-items: stretch; }
-  .lb3d figcaption { text-align: left; padding: 8px 72px 14px 0; }
-  .lb3d .lb-desc { margin: .5rem 0 0; }
+  /* telefono (6.70): a tutto schermo solo la foto o il video, senza scritte, al centro dello schermo
+     tra la X in alto e le frecce in basso (stesso spazio sopra e sotto) */
+  .lb figcaption, .lb3d figcaption { display: none; }
+  .lb3d { place-items: center; }
+  .lb3d figure { width: 100%; padding: 84px 16px; box-sizing: border-box; align-items: center; }
   .lb3d .arrow { top: auto; bottom: 20px; margin: 0; }
   .lb3d .lclose { top: 16px; bottom: auto; }
-  .lb3d img { align-self: center; max-width: 100%; max-height: calc(100svh - 260px); }
+  .lb3d img { max-width: 100%; max-height: calc(100svh - 168px); }
   /* stessa impaginazione per video della home e foto/video del portfolio (.lb) */
-  .lb { align-items: flex-start; padding: 16px 16px 92px; }
-  .lb figure { width: 100%; align-items: stretch; }
-  .lb figcaption { order: -1; text-align: left; padding: 8px 72px 14px 0; }
-  .lb .lb-desc { margin: .5rem 0 0; }
+  .lb { align-items: center; padding: 84px 16px; }
+  .lb figure { width: 100%; align-items: center; }
   .lb .lb-x { top: 16px; right: 16px; }
-  .lb img, .lb video { align-self: center; max-width: 100%; max-height: calc(100svh - 260px); }
+  .lb img, .lb video { max-width: 100%; max-height: calc(100svh - 168px); }
   .lb .lb-p, .lb .lb-n { top: auto; bottom: 20px; margin-top: 0; }
   .lb .lb-p { left: calc(50% - 64px); }
   .lb .lb-n { right: calc(50% - 64px); }

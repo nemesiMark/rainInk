@@ -1167,3 +1167,8 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    «Bianco e nero» e «Video». Tolto anche dall'area riservata (sezione e scelta del gruppo) e da
                    genera_lavori.py; testo portfolio-t007 eliminato. Le foto restano in images/lavori/ perché
                    le usano la home e la pagina Lo studio. script.js ?v=32.
+
+6.70 (08/12/2026)  Telefono (fino a 700 px): a tutto schermo solo la foto o il video, senza titolo, descrizione e
+                   numero (home «Lavori recenti» e «Video», portfolio). La foto non sta più attaccata in alto ma è
+                   al centro dello schermo, con lo stesso spazio sopra (X) e sotto (frecce). Provato a 393×852
+                   (iPhone 16), 375×667 e 360×740. style.css ?v=114.
