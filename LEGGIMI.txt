@@ -1047,3 +1047,5 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    dei contatti e informativa del modulo più chiari; etichette del modulo ed eyebrow più spessi;
                    campi del modulo con bordo più visibile e ombra leggera; fili delle liste più chiari.
                    style.css ?v=97 (tutte le pagine).
+6.44 (08/12/2026)  Tolto l'alone rosso sotto la navbar, dietro l'intestazione delle pagine interne (FAQ, Cura del
+                   tatuaggio, Lo studio, Portfolio, Privacy). style.css ?v=98 (tutte le pagine).
