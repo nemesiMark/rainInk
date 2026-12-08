@@ -1083,3 +1083,10 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
 6.52 (08/12/2026)  Home, «Video»: la frase «Le sedute in studio e i lavori finiti…» va sotto il titolo, allineata a
                    sinistra, invece che a destra sulla stessa riga. Lo stesso per «Lavori recenti» («Alcuni lavori
                    scelti…» sotto il titolo). style.css ?v=106 (tutte le pagine).
+6.53 (08/12/2026)  - Tolta la «Lente» (interruttore e cerchio che ingrandiva) dalle foto a tutto schermo, sia nella
+                     home sia nel portfolio, su computer e telefono.
+                   - Home, foto a tutto schermo sul telefono: titolo, descrizione e numero in alto a sinistra, senza
+                     finire sotto la X; foto centrata e dentro lo schermo; frecce in basso. Stessa impaginazione
+                     per i video della home a tutto schermo e per foto e video del portfolio (prima la X copriva
+                     il video e le frecce coprivano il numero «03 / 07»).
+                   style.css ?v=107, home.js ?v=19, script.js ?v=30 (tutte le pagine).
