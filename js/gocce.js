@@ -25,7 +25,7 @@ var hero = document.querySelector('.hero');
 var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var piccolo = Math.min(screen.width || innerWidth, innerWidth) < 700;     // telefono: meno gocce, goccia leggera
 var N = piccolo ? 2600 : 5000;
-var FONDO = 0x333136, FOV = 38, TY = Math.tan(FOV / 2 * Math.PI / 180);
+var FONDO = 0x070709, FOV = 38, TY = Math.tan(FOV / 2 * Math.PI / 180);
 var DURATA = 2.4;                        // secondi per passare da una figura all'altra (ogni goccia vola per metà del tempo)
 var SPINTA = [1, .55, .45, .5, .8];      // quanto il puntatore scosta le gocce in ogni figura
 

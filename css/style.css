@@ -72,6 +72,9 @@ section { padding: clamp(5rem, 10vw, 7.5rem) 0; }
 /* Home, da «Lavori recenti» in giù (dalla 6.39): niente fondi propri, si vede lo sfondo a gocce d'inchiostro 3D
    (js/gocce.js): una tela fissa dietro le sezioni, come l'onda del portfolio. Senza WebGL resta il grigio della pagina. */
 .home-page main > section:not(.hero) { background: none; }
+/* fondo della home quasi nero (dalla 6.47), come i cubetti della Cura; anche in js/gocce.js (FONDO) */
+html:has(body.home-page) { background: #070709; }
+.home-page { --bg: #070709; background: var(--bg); }
 .con-gocce #gocce { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: 0;
   opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
 .con-gocce #gocce.pronta { opacity: 1; }

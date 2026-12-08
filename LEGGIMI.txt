@@ -1057,3 +1057,7 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
 6.46 (08/12/2026)  «Cura del tatuaggio», onda di cubetti: cubetti più grandi (misura 0,45 invece di 0,3, l'onda resta
                    grande uguale) e quasi neri (#070709 invece di #121114). onda-pixel.js accetta ora data-colore
                    sulla tela per il colore dei cubetti. onda-pixel.js ?v=6.
+6.47 (08/12/2026)  Home, fondo quasi nero #070709 (lo stesso dei cubetti della Cura) al posto del grigio #333136:
+                   sia il fondo della pagina sia quello dello sfondo a gocce (FONDO in js/gocce.js, anche per la
+                   nebbia in cui sfumano le gocce lontane). Il footer resta grigio semitrasparente.
+                   style.css ?v=100 (tutte le pagine), gocce.js ?v=2.
