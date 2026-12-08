@@ -1149,3 +1149,7 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    (una ogni quattro più chiara, dove prima era rossa) e si sciolgono in nuvole avorio velato al posto
                    del fumo grigio con fili rossi. js/inchiostro.js (colori nello shader «mostra» e materiali delle
                    gocce); inchiostro.js ?v=4. CLAUDE.md aggiornato.
+
+6.66 (08/12/2026)  Home: le intestazioni di «Lavori recenti» e «Video» (occhiello, titolo e frase) stanno in un
+                   pannello di vetro trasparente come i contatti e «Lo studio» (classe .vetro; il pannello è largo
+                   quanto il testo: .sec-head.vetro). style.css ?v=112.
