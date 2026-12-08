@@ -1090,3 +1090,6 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                      per i video della home a tutto schermo e per foto e video del portfolio (prima la X copriva
                      il video e le frecce coprivano il numero «03 / 07»).
                    style.css ?v=107, home.js ?v=19, script.js ?v=30 (tutte le pagine).
+
+6.54 (08/12/2026)  Foto «Drago blu» (images/lavori/tatuaggio-09-drago-blu.jpg) sostituita con la versione ritoccata
+                   in photoNem (colori più vivaci); stesso nome e stesse dimensioni (1200×1600), JSON e pagine invariati.
