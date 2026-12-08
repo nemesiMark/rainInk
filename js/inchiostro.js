@@ -1,8 +1,8 @@
 /* Rain Ink — sfondo «inchiostro nell'acqua» di studio.html (dalla 6.40).
    Una tela fissa dietro la pagina, come una vasca d'acqua vista di lato: ogni tanto cade una goccia d'inchiostro
    (la goccia laccata del logo, modello Blender scripts/blender/goccia.py → modelli/goccia.bin, la stessa della home),
-   entra nell'acqua, rallenta e si scioglie in nuvole che scendono piano arricciandosi; nere con fili rossi, e ogni
-   tanto una goccia tutta rossa. Il puntatore mescola l'acqua e fa da luce sui bordi delle nuvole; scorrendo la pagina
+   entra nell'acqua, rallenta e si scioglie in nuvole che scendono piano arricciandosi; color avorio (dalla 6.65; prima nere con fili rossi e
+   ogni tanto una goccia tutta rossa), con ogni tanto una goccia più chiara e piena. Il puntatore mescola l'acqua e fa da luce sui bordi delle nuvole; scorrendo la pagina
    l'acqua si muove appena. Sulle sezioni «L'artista» e «Lo spazio» le gocce cadono dalla parte del testo, non dietro
    la foto; arrivando a «Igiene e sicurezza» smettono di cadere e l'acqua torna limpida, con i riflessi della luce.
    Il movimento è una vera simulazione di fluido (Navier-Stokes semplificata, come nei vecchi effetti di fumo dei
@@ -103,7 +103,7 @@ var FRAG = {
     '  gl_FragColor = vec4( v, 0., 1. );',
     '}'
   ].join('\n'),
-  /* l'immagine: acqua quasi nera come la pagina (dalla 6.49; prima grigia), inchiostro grigio fumo e rosso con un po' di rilievo, riflessi se è limpida */
+  /* l'immagine: acqua quasi nera come la pagina (dalla 6.49; prima grigia), inchiostro avorio (dalla 6.65) con un po' di rilievo, riflessi se è limpida */
   mostra: TESTA + [
     'uniform sampler2D uTinta; uniform vec2 uLuce; uniform float uLimpida, uT, uAsp;',
     'float caustica( vec2 p, float t ) {',
@@ -124,11 +124,11 @@ var FRAG = {
     '  vec3 c = vec3( .027, .027, .035 ) * ( .93 + .09 * vUv.y );',                // acqua quasi nera come la pagina (dalla 6.49)
     '  c += vec3( .95, .92, .88 ) * caustica( vUv, uT ) * .045 * uLimpida * ( .4 + .6 * vUv.y );',
     '  float aB = 1. - exp( -d.x * 1.5 ), aR = 1. - exp( -d.y * 1.7 );',
-    '  c = mix( c, vec3( .17, .163, .18 ), aB * .9 );',                              // sul nero l\'inchiostro scuro diventa fumo grigio
-    '  c = mix( c, mix( vec3( .8, .13, .09 ), vec3( .3, .035, .025 ), aR ), aR * .92 * ( 1. - aB * .55 ) );',
+    '  c = mix( c, vec3( .44, .41, .36 ), aB * .9 );',                               // fumo avorio velato (dalla 6.65; prima grigio)
+    '  c = mix( c, mix( vec3( .74, .7, .62 ), vec3( .4, .37, .32 ), aR ), aR * .92 * ( 1. - aB * .55 ) );',
     '  float a = max( aB, aR );',
     '  c += vec3( .95, .9, .86 ) * pow( luce, 5. ) * .09 * a * ( 1. - a * .5 );',
-    '  c += vec3( .6, .03, .02 ) * aR * ( 1. - aR ) * .5;',
+    '  c += vec3( .4, .37, .31 ) * aR * ( 1. - aR ) * .5;',
     '  gl_FragColor = vec4( c, 1. );',
     '}'
   ].join('\n')
@@ -195,15 +195,15 @@ function monta(parti) {
     passa(M.macchia, d.s, texel); d.scambia();
   }
 
-  /* la goccia di Blender, laccata come quelle della home */
+  /* la goccia di Blender, laccata come quelle della home; avorio (dalla 6.65), l'una ogni quattro più chiara */
   var scenaG = new T.Scene(), camG = new T.OrthographicCamera(-1, 1, 1, -1, -2000, 2000);
   camG.position.z = 1000;
   var env = L.studio(renderer);
   scenaG.add(new T.HemisphereLight(0xf3ece4, 0x141316, .35));
   var lg = new T.DirectionalLight(0xfff6ee, .9); lg.position.set(-1, 1.4, 1.2); scenaG.add(lg);
   var geoG = parti[piccolo ? 1 : 0];
-  var matNera = new T.MeshPhysicalMaterial({ color: 0x0b0b0e, metalness: .1, roughness: .3, clearcoat: 1, clearcoatRoughness: .06, envMap: env, envMapIntensity: 1 });
-  var matRossa = new T.MeshPhysicalMaterial({ color: 0x3a0604, emissive: 0x4a0703, metalness: .1, roughness: .3, clearcoat: 1, clearcoatRoughness: .06, envMap: env, envMapIntensity: 1 });
+  var matNera = new T.MeshPhysicalMaterial({ color: 0xd9cfbc, metalness: .1, roughness: .3, clearcoat: 1, clearcoatRoughness: .06, envMap: env, envMapIntensity: 1 });
+  var matRossa = new T.MeshPhysicalMaterial({ color: 0xf1e8d6, emissive: 0x2a261e, metalness: .1, roughness: .3, clearcoat: 1, clearcoatRoughness: .06, envMap: env, envMapIntensity: 1 });
 
   costruisci();
   var attesa;

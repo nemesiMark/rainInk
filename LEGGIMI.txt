@@ -1144,3 +1144,8 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    (data/testi.json + pagine). «Lo studio»: i testi di «L'artista» e «Lo spazio» stanno ora in un
                    riquadro di vetro trasparente uguale a quello dei contatti in home (classe .vetro, stessa regola di
                    .c-list/.form-s). style.css ?v=111.
+
+6.65 (08/12/2026)  «Lo studio», sfondo dell'inchiostro nell'acqua: tutto color avorio. Le gocce laccate sono avorio
+                   (una ogni quattro più chiara, dove prima era rossa) e si sciolgono in nuvole avorio velato al posto
+                   del fumo grigio con fili rossi. js/inchiostro.js (colori nello shader «mostra» e materiali delle
+                   gocce); inchiostro.js ?v=4. CLAUDE.md aggiornato.
