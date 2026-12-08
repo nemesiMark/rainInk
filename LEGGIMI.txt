@@ -52,6 +52,13 @@ js/script.js             Navbar 3D, comparsa allo scorrimento, cura del tatuaggi
                          video a schermo intero del portfolio, video della home (uno alla
                          volta), FAQ, invio del modulo
 js/home.js               Solo home: coverflow dei Lavori recenti e tutto schermo
+js/gocce.js              Solo home: sfondo a gocce d'inchiostro 3D da «Lavori recenti» in giù
+                         (vedi 6.39); modelli da scripts/blender/goccia.py e colline.py
+                         (modelli/goccia.bin, modelli/colline.bin)
+js/inchiostro.js         Solo studio.html: sfondo «inchiostro nell'acqua» (vedi 6.40); usa la
+                         goccia di modelli/goccia.bin e js/lastre3d.js
+js/pelle.js              Solo cura-del-tatuaggio.html: sfondo «pelle che guarisce» (vedi 6.40);
+                         modello da scripts/blender/cellule.py (modelli/cellule.bin)
 js/mappa.js              Mappa animata di «Dove siamo» (vedi DOVE SIAMO)
 js/cookie.js             Barra dei cookie e «Gestione cookie» nel footer
 js/vendor/maplibre/      MapLibre 5.6.0 (licenza BSD), la libreria delle mappe; si carica
@@ -944,3 +951,59 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    volte più fitta) e di un grigio molto più scuro (#121114). L'onda, la collinetta sotto il
                    puntatore e gli anelli restano grandi come prima (il codice li calcola in «unità
                    d'onda», indipendenti dalla misura dei cubetti). onda-pixel.js ?v=4.
+6.39 (08/12/2026)  Home, sfondi da «Lavori recenti» a «Contattaci»: tolti il grigio piatto (#4a484e) e il filo
+                   rosso in cima alle sezioni. Al loro posto uno sfondo 3D fisso dietro le sezioni, come l'onda
+                   del portfolio ma con un'altra idea: migliaia di gocce d'inchiostro nere laccate (la goccia è
+                   quella del logo, modellata in Blender) che a ogni cambio di sezione volano ad arco e formano
+                   una figura nuova:
+                   - Lavori recenti: pioggia lenta, con qualche goccia rossa;
+                   - Video: anelli di perle che girano in versi opposti come quelli di un obiettivo, con tacche
+                     e segni rossi; quando la giostra cambia video fanno un giro in più e si assestano;
+                   - Lo studio: il segno dell'infinito («tutto il tempo che serve»), una corda di tre fili di
+                     gocce intrecciati che un ago rosso disegna arrivando nella sezione e poi continua a
+                     ripercorrere (sul telefono è in piedi, come un 8);
+                   - Dove siamo: le curve di livello vere delle colline intorno allo studio (5 × 5 km, una ogni
+                     30 m, dai dati altimetrici pubblici «Terrain Tiles»), viste da nord, con una goccia rossa
+                     che galleggia sopra lo studio e un'onda rossa che parte da lì;
+                   - Contattaci: il simbolo del logo in 3D, i due rombi e la goccia ad anelli con la goccia
+                     rossa dentro, che dondola piano.
+                   Col mouse le gocce vicine si scostano e si accendono di una luce rossa (come nell'onda).
+                   Il nero in fondo alla prima schermata sfuma nella pioggia. Con «riduci movimento» lo sfondo va
+                   piano e cambia figura con una dissolvenza; si ferma con foto o video a tutto schermo; non parte
+                   nell'anteprima dell'area riservata e senza WebGL resta il fondo grigio. Sul telefono meno gocce
+                   (2600 invece di 5000) e una goccia più leggera.
+                   File nuovi: js/gocce.js; scripts/blender/goccia.py → modelli/goccia.bin;
+                   scripts/blender/colline.py → modelli/colline.bin (scarica una volta sola le tessere del
+                   rilievo nella cartella temporanea). Per rifarli:
+                   /Applications/Blender.app/Contents/MacOS/Blender -b -P scripts/blender/goccia.py (o colline.py),
+                   poi aumentare il ?v= del .bin in js/gocce.js.
+                   js/giostra-video.js avvisa lo sfondo quando cambia video. style.css ?v=94 (tutte le pagine),
+                   giostra-video.js ?v=2, gocce.js ?v=1.
+6.40 (08/12/2026)  Sfondi animati in 3D anche per «Lo studio» e «Cura del tatuaggio», diversi dall'onda del
+                   portfolio e dalle gocce della home (tela fissa dietro la pagina, come lì):
+                   - Lo studio, «inchiostro nell'acqua» (js/inchiostro.js): la pagina è una vasca d'acqua
+                     vista di lato. Ogni 4-8 secondi cade una goccia laccata (la goccia del logo, lo stesso
+                     modello Blender della home), entra nell'acqua, rallenta e si scioglie in nuvole nere che
+                     scendono piano arricciandosi; una goccia su quattro è rossa. È una vera simulazione di
+                     fluido calcolata dalla scheda video. Col mouse si mescola l'acqua e la luce segue il
+                     puntatore; scorrendo l'acqua si sposta appena. Su «L'artista» e «Lo spazio» le gocce
+                     cadono dalla parte del testo e non dietro la foto; su «Igiene e sicurezza» smettono di
+                     cadere e l'acqua torna limpida, con i riflessi della luce («Pulito, sempre»).
+                   - Cura del tatuaggio, «pelle che guarisce» (js/pelle.js): la pelle vista da vicinissimo,
+                     fatta di cellule a cuscinetto (modello Blender scripts/blender/cellule.py →
+                     modelli/cellule.bin: una tessera di 190 cellule irregolari che si ripete senza giunte),
+                     con un tatuaggio fine line e dotwork nel margine libero a destra (al centro sul
+                     telefono). Scorrendo la timeline la pelle guarisce: giorno 0 solchi aperti e rossi
+                     intorno al tatuaggio, cellule gonfie e una pellicola lucida sopra; giorni 1-3 pelle
+                     bagnata e lucida; giorni 4-14 le pellicine si alzano, si staccano e volano via; giorni
+                     15-30 i solchi si chiudono e il rosso sparisce; «Per sempre» un sole basso gira intorno
+                     e accende i rilievi. Il puntatore preme la pelle e porta una luce calda. Un velo scuro
+                     dietro la colonna dei testi li tiene leggibili.
+                   Tutti e due: con «riduci movimento» vanno piano, non partono nell'anteprima dell'area
+                   riservata e senza WebGL resta il fondo grigio (l'inchiostro chiede WebGL 2). Sulle due
+                   pagine i riquadri (igiene, consigli della timeline) sono appena trasparenti e il footer
+                   è sfumato come in home. Per rifare le cellule:
+                   /Applications/Blender.app/Contents/MacOS/Blender -b -P scripts/blender/cellule.py,
+                   poi aumentare il ?v= di cellule.bin in js/pelle.js.
+                   style.css ?v=95 (tutte le pagine), lastre3d.js ?v=8 anche in studio.html e
+                   cura-del-tatuaggio.html, inchiostro.js ?v=1, pelle.js ?v=1.

@@ -59,6 +59,7 @@ function didascalia(k) {
     nome.classList.remove('swap');
   }, davanti < 0 ? 0 : 180);
   [].forEach.call(dots.children, function (b, j) { b.setAttribute('aria-current', j === k ? 'true' : 'false'); });
+  try { document.dispatchEvent(new CustomEvent('giostra:cambio', { detail: k })); } catch (e) {}   // gli anelli dello sfondo (js/gocce.js) si assestano
 }
 didascalia(0); davanti = 0;
 

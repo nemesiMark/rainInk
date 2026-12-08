@@ -68,19 +68,33 @@ strong { color: var(--txt); font-weight: 600; }
 .wrap { width: min(1180px, 100% - 2 * clamp(16px, 4vw, 48px)); margin-inline: auto; }
 section { padding: clamp(5rem, 10vw, 7.5rem) 0; }
 .alt { background: linear-gradient(180deg, transparent, var(--bg2) 12%, var(--bg2) 88%, transparent); }
-/* Home: ogni sezione dopo la prima schermata si apre con un filo rosso al neon (proposta 16), su fondo antracite */
-.home-page main > section:not(.hero) { background:
-  linear-gradient(90deg, transparent, rgba(255, 90, 74, .7), transparent) top / 100% 1px no-repeat,
-  radial-gradient(ellipse 50% 80px at 50% 0, rgba(255, 90, 74, .12), transparent) top / 100% 160px no-repeat,
-  linear-gradient(180deg, var(--bg), transparent 12%, transparent 88%, var(--bg)),
-  #4a484e; }
-/* sezioni della home più chiare (grigio antracite caldo, sopra e sotto sfuma nel nero); nei Lavori una luce soffusa dietro la lastra al centro */
-.home-page main > section#lavori { background-image:
-  linear-gradient(90deg, transparent, rgba(255, 90, 74, .7), transparent),
-  radial-gradient(ellipse 50% 80px at 50% 0, rgba(255, 90, 74, .12), transparent),
-  linear-gradient(180deg, var(--bg), transparent 12%, transparent 88%, var(--bg)),
-  radial-gradient(ellipse 55% 50% at 50% 58%, rgba(255, 240, 225, .1), transparent 70%);
-  background-size: 100% 1px, 100% 160px, auto, auto; background-position: top, top, 0 0, 0 0; background-repeat: no-repeat; }
+/* Home, da «Lavori recenti» in giù (dalla 6.39): niente fondi propri, si vede lo sfondo a gocce d'inchiostro 3D
+   (js/gocce.js): una tela fissa dietro le sezioni, come l'onda del portfolio. Senza WebGL resta il grigio della pagina. */
+.home-page main > section:not(.hero) { background: none; }
+.con-gocce #gocce { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: 0;
+  opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.con-gocce #gocce.pronta { opacity: 1; }
+.con-gocce #gocce.pronta.cambio { opacity: 0; transition-duration: .3s; }   /* «riduci movimento»: cambio di figura senza volo */
+.con-gocce main { position: relative; z-index: 1; }
+/* raccordo: il nero in fondo alla prima schermata sfuma nella pioggia (dietro ai contenuti dei Lavori, sopra la tela) */
+.con-gocce #lavori { position: relative; }
+.con-gocce #lavori::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: clamp(140px, 22vh, 240px); z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(10, 10, 12, .95), rgba(10, 10, 12, .55) 35%, rgba(10, 10, 12, 0)); }
+.con-gocce .foot { position: relative; z-index: 1; background: rgba(43, 41, 46, .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* Sfondi 3D fissi di «Lo studio» (inchiostro nell'acqua, js/inchiostro.js) e «Cura del tatuaggio» (pelle che guarisce,
+   js/pelle.js), dalla 6.40: tela fissa dietro, contenuti sopra; riquadri appena trasparenti. Senza WebGL resta il grigio. */
+.con-sfondo .sfondo3d { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: 0;
+  opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.con-sfondo .sfondo3d.pronta { opacity: 1; }
+.con-sfondo main, .con-sfondo .foot { position: relative; z-index: 2; }
+.con-sfondo .foot { background: rgba(43, 41, 46, .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.con-sfondo .alt { background: none; }
+.con-sfondo .hygiene li { background: rgba(51, 49, 54, .86); }
+.con-sfondo .timeline ul li { background: rgba(60, 58, 63, .88); }
+/* velo dietro la colonna dei testi della Cura: la pelle resta viva ai lati, sotto i testi è più calma */
+.con-pelle::before { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(38, 37, 41, .2), rgba(38, 37, 41, .62) 22%, rgba(38, 37, 41, .62) 60%, rgba(38, 37, 41, 0) 82%); }
+@media (max-width: 900px) { .con-pelle::before { background: rgba(38, 37, 41, .5); } }
 .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 4rem; flex-wrap: wrap; margin-bottom: 3rem; }
 .sec-head h2 { margin: 0; }
 .sec-head > p { max-width: 40ch; }
