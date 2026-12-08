@@ -1054,3 +1054,6 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    rosse, increspature col mouse o col dito) al posto della pelle che guarisce. Restano il velo
                    dietro la colonna dei testi e i riquadri appena trasparenti. js/pelle.js resta nel progetto
                    ma non è più caricato. onda-pixel.js ?v=5, style.css ?v=99.
+6.46 (08/12/2026)  «Cura del tatuaggio», onda di cubetti: cubetti più grandi (misura 0,45 invece di 0,3, l'onda resta
+                   grande uguale) e quasi neri (#070709 invece di #121114). onda-pixel.js accetta ora data-colore
+                   sulla tela per il colore dei cubetti. onda-pixel.js ?v=6.

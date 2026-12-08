@@ -1,6 +1,7 @@
 /* Rain Ink — sfondo a onda di pixel (dalla 6.35; prova-onda.html, dalla 6.36 alla 6.41 portfolio.html, dalla 6.45 cura-del-tatuaggio.html).
    Basta una <canvas id="onda" aria-hidden="true"> nella pagina e, prima di questo file, js/vendor/three.min.js.
    Facoltativo: data-scala sulla canvas = misura dei cubetti (1 = quelli della prima prova; predefinito 0,3).
+   Facoltativo: data-colore = colore dei cubetti (predefinito #121114; dalla 6.46).
    L'onda e il puntatore lavorano in «unità d'onda» (U = 0,6): cambiando la misura dei cubetti l'onda resta grande uguale.
    Il cubetto è fatto in Blender (scripts/blender/cubetto.py → modelli/cubetto.bin); qui Three.js ne disegna
    una griglia (InstancedMesh) e a ogni fotogramma sposta in alto o in basso ogni cubetto secondo:
@@ -46,7 +47,7 @@
   }
 
   /* materiale grigio satinato con il neon rosso aggiunto nello shader (attributo aLuce per ogni cubetto) */
-  var mat = new THREE.MeshStandardMaterial({ color: 0x121114, roughness: 0.4, metalness: 0.12 });
+  var mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(tela.getAttribute('data-colore') || '#121114'), roughness: 0.4, metalness: 0.12 });
   mat.onBeforeCompile = function (s) {
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nattribute float aLuce;\nvarying float vLuce;')
