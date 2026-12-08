@@ -1138,3 +1138,9 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
 6.63 (08/12/2026)  Home, modulo contatti: «Nome e cognome» ed «Email», quando ci clicchi, si illuminano di rosso
                    come «Il tuo progetto» (prima restava il bordo grigio: la regola dei campi sullo sfondo a gocce
                    era più forte di quella del focus). css/style.css riga del focus in .con-gocce; style.css ?v=110.
+
+6.64 (08/12/2026)  «Contattaci» diventa «Contatti» ovunque: voce del menu in tutte le pagine, titolo della sezione in
+                   home, pulsante in «Lo studio», testo della privacy e nomi delle sezioni nell'area riservata
+                   (data/testi.json + pagine). «Lo studio»: i testi di «L'artista» e «Lo spazio» stanno ora in un
+                   riquadro di vetro trasparente uguale a quello dei contatti in home (classe .vetro, stessa regola di
+                   .c-list/.form-s). style.css ?v=111.

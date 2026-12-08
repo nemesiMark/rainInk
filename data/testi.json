@@ -691,7 +691,7 @@
   {
     "id": "index-t028",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Scritta piccola sopra il titolo",
     "tipo": "testo",
     "testo": "Scrivici"
@@ -699,15 +699,15 @@
   {
     "id": "index-t029",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Titolo della sezione",
     "tipo": "testo",
-    "testo": "Contattaci"
+    "testo": "Contatti"
   },
   {
     "id": "index-t030",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Etichetta",
     "tipo": "testo",
     "testo": "Cellulare e WhatsApp"
@@ -715,7 +715,7 @@
   {
     "id": "index-t031",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Testo cliccabile (testo e link)",
     "tipo": "testo",
     "testo": "339 260 5135",
@@ -724,7 +724,7 @@
   {
     "id": "index-t032",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Testo cliccabile (testo e link)",
     "tipo": "semplice",
     "testo": "Scrivi su WhatsApp",
@@ -733,7 +733,7 @@
   {
     "id": "index-t033",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Etichetta",
     "tipo": "testo",
     "testo": "Email"
@@ -741,7 +741,7 @@
   {
     "id": "index-t034",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Testo cliccabile (testo e link)",
     "tipo": "testo",
     "testo": "matteoraininktattoo91@gmail.com",
@@ -750,7 +750,7 @@
   {
     "id": "index-t035",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Etichetta",
     "tipo": "testo",
     "testo": "Studio"
@@ -758,7 +758,7 @@
   {
     "id": "index-t036",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Testo cliccabile (testo e link)",
     "tipo": "testo",
     "testo": "C.da San Martino, 16\n62010 Montelupone (MC)",
@@ -767,7 +767,7 @@
   {
     "id": "index-t037",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Etichetta",
     "tipo": "testo",
     "testo": "Orari"
@@ -775,7 +775,7 @@
   {
     "id": "index-t038",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Testo",
     "tipo": "testo",
     "testo": "Martedì – sabato, 10:00 – 19:00\nSolo su appuntamento"
@@ -783,7 +783,7 @@
   {
     "id": "index-t039",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Etichetta del modulo",
     "tipo": "semplice",
     "testo": "Nome e cognome"
@@ -791,7 +791,7 @@
   {
     "id": "index-t040",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Etichetta del modulo",
     "tipo": "semplice",
     "testo": "Email"
@@ -799,7 +799,7 @@
   {
     "id": "index-t041",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Etichetta del modulo",
     "tipo": "semplice",
     "testo": "Il tuo progetto"
@@ -807,7 +807,7 @@
   {
     "id": "index-t042",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Testo",
     "tipo": "testo",
     "testo": "Dichiaro di aver letto e compreso l’[informativa sulla privacy](privacy.html) ai sensi degli artt. 13-14 del GDPR 2016/679 e acconsento al trattamento dei miei dati."
@@ -815,7 +815,7 @@
   {
     "id": "index-t043",
     "pagina": "index.html",
-    "sezione": "Contattaci",
+    "sezione": "Contatti",
     "descrizione": "Pulsante",
     "tipo": "testo",
     "testo": "Invia richiesta"
@@ -930,7 +930,7 @@
     "sezione": "Quali dati raccogliamo",
     "descrizione": "Paragrafo",
     "tipo": "testo",
-    "testo": "Dal modulo «Contattaci»: nome, email e la descrizione del progetto che scegli di scriverci. Il modulo viene inviato tramite il servizio Web3Forms, che ci recapita il messaggio per email."
+    "testo": "Dal modulo «Contatti»: nome, email e la descrizione del progetto che scegli di scriverci. Il modulo viene inviato tramite il servizio Web3Forms, che ci recapita il messaggio per email."
   },
   {
     "id": "privacy-t008",
@@ -1130,7 +1130,7 @@
     "sezione": "Su appuntamento, senza fretta.",
     "descrizione": "Pulsante (testo e link)",
     "tipo": "testo",
-    "testo": "Contattaci",
+    "testo": "Contatti",
     "link": "index.html#contatti"
   },
   {

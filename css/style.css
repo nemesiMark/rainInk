@@ -442,7 +442,7 @@ body.fondo-nero { background: #070709; }
 .form-s .check a { color: var(--txt); text-decoration: underline; text-underline-offset: 3px; }
 .form-s .btn { width: 100%; }
 /* Vetro semitrasparente dietro elenco e modulo (6.50) */
-.c-list, .form-s, .loc-list { padding: clamp(1.4rem, 3vw, 2.2rem); background: rgba(14, 14, 18, .15); border: 1px solid rgba(255, 255, 255, .09); border-radius: var(--r); -webkit-backdrop-filter: blur(6px) saturate(120%); backdrop-filter: blur(6px) saturate(120%); box-shadow: 0 24px 60px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06); }
+.c-list, .form-s, .loc-list, .vetro { padding: clamp(1.4rem, 3vw, 2.2rem); background: rgba(14, 14, 18, .15); border: 1px solid rgba(255, 255, 255, .09); border-radius: var(--r); -webkit-backdrop-filter: blur(6px) saturate(120%); backdrop-filter: blur(6px) saturate(120%); box-shadow: 0 24px 60px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06); }
 .c-list, .loc-list { padding-top: .4rem; padding-bottom: .4rem; }
 .c-list li:last-child, .loc-list li:last-child { border-bottom: 0; }
 .form-msg { padding: 1rem 1.2rem; border-radius: 12px; background: rgba(214, 52, 44, .12); border: 1px solid rgba(255, 90, 74, .3); color: var(--txt); max-width: none; }
