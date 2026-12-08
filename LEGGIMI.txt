@@ -1129,3 +1129,12 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    Blender: scripts/blender/goccia-vetro.py → modelli/goccia-vetro.bin; tutto il resto in js/pioggia-vetro.js.
                    Stessa tela #galleria e stesso CSS; js/galleria.js resta nel progetto ma non è più usato.
                    portfolio.html: pioggia-vetro.js ?v=1.
+
+6.62 (08/12/2026)  Portfolio: solo le foto. Tolti dalla vista i titoli sulle schede (e la scritta «Video») e, a schermo
+                   intero, titolo, descrizione e numerazione. I titoli restano nell'HTML (alt e aria-label per chi usa
+                   lettori di schermo) e nell'area riservata. Solo CSS: .work figcaption e .con-galleria .lb figcaption
+                   nascosti; style.css ?v=109 (tutte le pagine).
+
+6.63 (08/12/2026)  Home, modulo contatti: «Nome e cognome» ed «Email», quando ci clicchi, si illuminano di rosso
+                   come «Il tuo progetto» (prima restava il bordo grigio: la regola dei campi sullo sfondo a gocce
+                   era più forte di quella del focus). css/style.css riga del focus in .con-gocce; style.css ?v=110.

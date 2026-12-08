@@ -100,7 +100,7 @@ body.fondo-nero { background: #070709; }
 .con-gocce .eyebrow { font-weight: 600; }
 .con-gocce main > section .map-ok p { color: inherit; }
 .con-gocce .form-s input:not([type=checkbox]), .con-gocce .form-s textarea { background: #3e3c43; border-color: #5c5962; box-shadow: 0 4px 18px rgba(18, 17, 20, .45); }
-.con-gocce .form-s input:focus, .con-gocce .form-s textarea:focus { box-shadow: 0 0 0 4px rgba(255, 90, 74, .18); }
+.con-gocce .form-s input:focus, .con-gocce .form-s textarea:focus { border-color: var(--red2); box-shadow: 0 0 0 4px rgba(255, 90, 74, .18); }
 .con-gocce .c-list, .con-gocce .c-list li, .con-gocce .loc-list, .con-gocce .loc-list li { border-color: #6a6670; }
 /* Sfondi 3D fissi di «Lo studio» (inchiostro nell'acqua, js/inchiostro.js) e «Cura del tatuaggio» (dalla 6.45 onda di
    cubetti, js/onda-pixel.js; prima pelle che guarisce, js/pelle.js), dalla 6.40: tela fissa dietro, contenuti sopra; riquadri appena trasparenti. Senza WebGL resta il grigio. */
@@ -279,6 +279,8 @@ body.fondo-nero { background: #070709; }
 .work figcaption b { color: #fff; font-weight: 600; }
 .work figcaption b::after { content: ""; display: block; width: 0; height: 2px; margin-top: .45rem; border-radius: 2px; background: #ff4a3d;
   box-shadow: 0 0 10px rgba(255, 74, 61, .7); transition: width 450ms var(--ease); }
+/* 6.62: nel portfolio solo le foto, niente titoli né descrizioni (né sulle schede né a schermo intero) */
+.work figcaption, .con-galleria .lb figcaption { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .work:hover { --sc: 1.03; --lu: 1; --zi: 1.07; }
   .work:hover .ph { box-shadow: 0 0 0 1px #ff4a3d, 0 0 22px rgba(255, 74, 61, .45), 0 0 60px rgba(214, 52, 44, .16), 0 44px 70px -28px rgba(0, 0, 0, .95); }
