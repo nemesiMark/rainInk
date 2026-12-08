@@ -887,14 +887,6 @@
     "testo": "Video"
   },
   {
-    "id": "portfolio-t007",
-    "pagina": "portfolio.html",
-    "sezione": "Pulsanti dei gruppi",
-    "descrizione": "Pulsante",
-    "tipo": "testo",
-    "testo": "Dallo studio"
-  },
-  {
     "id": "privacy-t001",
     "pagina": "privacy.html",
     "sezione": "Intestazione",

@@ -1162,3 +1162,8 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
 6.68 (08/12/2026)  Home: nei pannelli di «Lavori recenti» e «Video», sotto la frase, il link «Guarda tutto il
                    portfolio» (portfolio.html). Testi modificabili dall'area riservata: index-t044 e index-t045 in
                    data/testi.json.
+
+6.69 (08/12/2026)  Portfolio: tolto il gruppo «Dallo studio» (pulsante e 10 foto). Restano «Tatuaggi a colori»,
+                   «Bianco e nero» e «Video». Tolto anche dall'area riservata (sezione e scelta del gruppo) e da
+                   genera_lavori.py; testo portfolio-t007 eliminato. Le foto restano in images/lavori/ perché
+                   le usano la home e la pagina Lo studio. script.js ?v=32.

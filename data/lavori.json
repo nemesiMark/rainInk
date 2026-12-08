@@ -243,55 +243,5 @@
     "foto": "images/lavori/video-01-una-seduta-in-studio.jpg",
     "titolo": "Una seduta in studio",
     "video": "video/video-01-una-seduta-in-studio.mp4"
-  },
-  {
-    "foto": "images/lavori/studio-01-preparazione-della-pelle.jpg",
-    "titolo": "Preparazione della pelle",
-    "tipo": "studio"
-  },
-  {
-    "foto": "images/lavori/studio-02-la-postazione.jpg",
-    "titolo": "La postazione",
-    "tipo": "studio"
-  },
-  {
-    "foto": "images/lavori/studio-03-lo-stencil.jpg",
-    "titolo": "Lo stencil",
-    "tipo": "studio"
-  },
-  {
-    "foto": "images/lavori/studio-04-lo-stencil-da-vicino.jpg",
-    "titolo": "Lo stencil, da vicino",
-    "tipo": "studio"
-  },
-  {
-    "foto": "images/lavori/studio-05-lo-stencil-sul-braccio.jpg",
-    "titolo": "Lo stencil sul braccio",
-    "tipo": "studio"
-  },
-  {
-    "foto": "images/lavori/studio-06-prima-di-iniziare.jpg",
-    "titolo": "Prima di iniziare",
-    "tipo": "studio"
-  },
-  {
-    "foto": "images/lavori/studio-07-al-lavoro.jpg",
-    "titolo": "Al lavoro",
-    "tipo": "studio"
-  },
-  {
-    "foto": "images/lavori/studio-08-al-lavoro-da-vicino.jpg",
-    "titolo": "Al lavoro, da vicino",
-    "tipo": "studio"
-  },
-  {
-    "foto": "images/lavori/studio-09-il-cliente-durante-la-seduta.jpg",
-    "titolo": "Il cliente durante la seduta",
-    "tipo": "studio"
-  },
-  {
-    "foto": "images/lavori/studio-10-concentrazione.jpg",
-    "titolo": "Concentrazione",
-    "tipo": "studio"
   }
 ]

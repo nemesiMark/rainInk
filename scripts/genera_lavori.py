@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Genera i lavori di portfolio.html (da data/lavori.json: foto e video divisi in gruppi
-con data-cat: tatuaggi a colori, bianco e nero, video, dallo studio), la ruota 3D della home in index.html (da data/ruota.json, un elenco a sé),
+con data-cat: tatuaggi a colori, bianco e nero, video), la ruota 3D della home in index.html (da data/ruota.json, un elenco a sé),
 la sezione Video della home (data/video.json), le foto della sezione Lo studio della home (data/studio-home.json) e le altre immagini delle pagine
 (data/immagini.json: ogni <img data-slot="…"> prende foto e testo alternativo) e i testi delle pagine
 (data/testi.json: ogni elemento data-testo="…" prende il suo testo; **grassetto**, ==evidenziato==, `codice`, [testo](link)).
@@ -24,7 +24,7 @@ INIZIO, FINE = "<!-- lavori:inizio -->", "<!-- lavori:fine -->"
 VIDEO_VALIDO = re.compile(r"^video/[a-z0-9][a-z0-9._-]{0,120}\.(mp4|webm)$")
 # gruppi del portfolio (i pulsanti in cima a portfolio.html): le foto hanno «tipo», i video sono sempre «video».
 # Stessi valori in area-riservata.html e nel Worker.
-TIPI_FOTO = ("colori", "bn", "studio")
+TIPI_FOTO = ("colori", "bn")
 
 def att(t): return html.escape(t, quote=True)
 def txt(t): return html.escape(t, quote=False)

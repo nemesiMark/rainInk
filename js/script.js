@@ -87,7 +87,7 @@ function timeline() {
 }
 
 /* ======================================================
-   PORTFOLIO: pulsanti per gruppo (a colori, bianco e nero, video, dallo studio); a schermo intero
+   PORTFOLIO: pulsanti per gruppo (a colori, bianco e nero, video); a schermo intero
    la foto si ingrandisce dalla miniatura, il video parte da solo
    ====================================================== */
 function portfolio() {

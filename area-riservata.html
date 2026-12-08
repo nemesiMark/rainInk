@@ -515,7 +515,6 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
       <legend>Gruppo del portfolio</legend>
       <label><input type="radio" name="tipo" value="colori"><span>Tatuaggi a colori</span></label>
       <label><input type="radio" name="tipo" value="bn"><span>Bianco e nero</span></label>
-      <label><input type="radio" name="tipo" value="studio"><span>Dallo studio</span></label>
     </fieldset>
     <p class="errore" id="err-scheda" role="alert"></p>
     <div class="azioni">
@@ -631,7 +630,7 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
     <section class="g-sez" id="g-f-aggiungere" aria-labelledby="g-f-aggiungere-t">
       <h3 id="g-f-aggiungere-t">Aggiungere una foto</h3>
       <div class="g-passo"><span class="num">1</span><p>In alto scegli la <b>pagina</b> del sito da modificare, per esempio <b>Portfolio</b>.</p><a href="images/guida/tab.jpg" class="g-zoom" data-punti="12.31,3.10,9.38,7.00" aria-label="Ingrandisci la schermata"><img src="images/guida/tab.jpg" alt="La fila di schede in alto con Portfolio evidenziato" width="1600" height="1000" loading="lazy" decoding="async"></a></div>
-      <div class="g-passo"><span class="num">2</span><p>Clicca la casella grigia con il <b>+</b>, in fondo alle foto (nel Portfolio, in fondo al gruppo giusto: <b>Tatuaggi a colori</b>, <b>Bianco e nero</b>, <b>Video</b> o <b>Dallo studio</b>). Si apre la finestra per scegliere il file: scegli la foto e clicca <b>Apri</b>.</p><a href="images/guida/piu.jpg" class="g-zoom" data-punti="20.94,55.40,14.50,36.50" aria-label="Ingrandisci la schermata"><img src="images/guida/piu.jpg" alt="La casella con il + in fondo al gruppo" width="1600" height="1000" loading="lazy" decoding="async"></a></div>
+      <div class="g-passo"><span class="num">2</span><p>Clicca la casella grigia con il <b>+</b>, in fondo alle foto (nel Portfolio, in fondo al gruppo giusto: <b>Tatuaggi a colori</b>, <b>Bianco e nero</b> o <b>Video</b>). Si apre la finestra per scegliere il file: scegli la foto e clicca <b>Apri</b>.</p><a href="images/guida/piu.jpg" class="g-zoom" data-punti="20.94,55.40,14.50,36.50" aria-label="Ingrandisci la schermata"><img src="images/guida/piu.jpg" alt="La casella con il + in fondo al gruppo" width="1600" height="1000" loading="lazy" decoding="async"></a></div>
       <div class="g-passo"><span class="num">3</span><p>L'anteprima è la foto <b>esattamente come sul sito</b> (quella grande è il computer, sotto la piccola è il telefono). <b>Trascina la foto</b> in qualsiasi direzione e, se vuoi, <b>ingrandiscila</b> con la barra sotto (o con due dita, o con la rotella del mouse) per scegliere la parte che si vede: si salva così. Se la foto non ha la misura giusta, sotto scegli come salvarla: <b>Adatta in automatico</b> (consigliato: diventa della misura giusta, con la parte che hai scelto) oppure <b>Usa la mia foto così com'è</b> (se l'hai già preparata tu: resta con i suoi pixel). Poi scrivi il <b>titolo</b> e clicca <b>Aggiungi</b>. Se hai sbagliato foto, clicca <b>Cambia foto</b>.</p><a href="images/guida/nuova.jpg" class="g-zoom" data-punti="43.44,6.90,13.12,25.80;34.81,55.10,30.38,22.30;34.81,80.10,30.38,7.20;57.06,90.70,8.12,6.80" aria-label="Ingrandisci la schermata"><img src="images/guida/nuova.jpg" alt="La finestra per aggiungere una foto, con la scelta della misura e il titolo scritto" width="1600" height="1000" loading="lazy" decoding="async"></a></div>
       <div class="g-passo"><span class="num">4</span><p>La foto nuova lampeggia in rosso. Se vuoi spostarla, <b>tieni premuto il clic sulla foto e trascinala</b> nel posto che preferisci; altrimenti resta ultima. Poi clicca <b>Conferma e salva</b> nella barra in basso.</p><a href="images/guida/nuova-sel.jpg" class="g-zoom" data-punti="35.44,18.90,14.56,36.50;57.06,84.10,14.19,7.40" aria-label="Ingrandisci la schermata"><img src="images/guida/nuova-sel.jpg" alt="La foto nuova evidenziata e il pulsante Conferma e salva" width="1600" height="1000" loading="lazy" decoding="async"></a></div>
       <div class="g-passo"><span class="num">5</span><p>Si apre la finestra del salvataggio: aspetta che la barra arrivi in fondo e clicca <b>OK</b>. Il sito si aggiorna da solo entro qualche minuto.</p><a href="images/guida/salvato.jpg" class="g-zoom" data-punti="44.69,54.30,10.62,7.50" aria-label="Ingrandisci la schermata"><img src="images/guida/salvato.jpg" alt="La finestra Salvataggio riuscito correttamente con il pulsante OK" width="1600" height="1000" loading="lazy" decoding="async"></a></div>
@@ -769,10 +768,10 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
   var SEZ_STUDIO = { id: 'studio-home', lista: 'studio', nome: 'Lo studio della Home', accetta: SOLO_FOTO };
   var SEZ_VIDEO = { id: 'video-home', lista: 'video', nome: 'Video della Home', accetta: SOLO_VIDEO };
   // gruppi del portfolio (uguali a scripts/genera_lavori.py e al Worker)
-  var NOMI_TIPO = { colori: 'Tatuaggi a colori', bn: 'Bianco e nero', studio: 'Dallo studio' };
+  var NOMI_TIPO = { colori: 'Tatuaggi a colori', bn: 'Bianco e nero' };
   function sezPort(g, nome, accetta) { return { id: 'port-' + g, lista: 'lavori', gruppo: g, nome: 'Portfolio · ' + nome, accetta: accetta }; }
   var SEZ_PORT = [sezPort('colori', 'Tatuaggi a colori', SOLO_FOTO), sezPort('bn', 'Bianco e nero', SOLO_FOTO),
-                  sezPort('video', 'Video', SOLO_VIDEO), sezPort('studio', 'Dallo studio', SOLO_FOTO)];
+                  sezPort('video', 'Video', SOLO_VIDEO)];
   var SEZIONI = {}; [SEZ_RUOTA, SEZ_VIDEO, SEZ_STUDIO].concat(SEZ_PORT).forEach(function (z) { SEZIONI[z.id] = z; });
 
   /* ---------- pagine del sito e blocchi, nell'ordine in cui si vedono ----------
@@ -790,8 +789,8 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
       { t: 'Lo studio', sez: 'studio-home', piccola: true }]],
     ['portfolio.html', 'Portfolio', 'Portfolio', [
       { t: 'Tatuaggi a colori', sez: 'port-colori' }, { t: 'Bianco e nero', sez: 'port-bn' },
-      { t: 'Video', sez: 'port-video' }, { t: 'Dallo studio', sez: 'port-studio' }],
-      'Quattro gruppi, come i pulsanti in cima alla pagina del sito. In ogni gruppo foto e video sono nell\'ordine in cui si vedono sul sito.'],
+      { t: 'Video', sez: 'port-video' }],
+      'Tre gruppi, come i pulsanti in cima alla pagina del sito. In ogni gruppo foto e video sono nell\'ordine in cui si vedono sul sito.'],
     ['studio.html', 'Studio', 'Studio', [{ t: 'L\'artista', slots: ['studio-artista'] }, { t: 'Lo spazio', slots: ['studio-spazio'] }]],
     ['cura-del-tatuaggio.html', 'Cura del tatuaggio', 'Cura del tatuaggio', []],
     ['faq.html', 'FAQ', 'Domande frequenti', []],
