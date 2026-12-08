@@ -1080,3 +1080,6 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
 6.51 (08/12/2026)  Home: vetro ancora più trasparente (fondo al 15%, sfocatura 6px) e stesso vetro anche dietro
                    l'elenco di «Dove siamo» (indirizzo, cellulare, orari), senza i fili sopra e sotto.
                    style.css ?v=104 (tutte le pagine).
+6.52 (08/12/2026)  Home, «Video»: la frase «Le sedute in studio e i lavori finiti…» va sotto il titolo, allineata a
+                   sinistra, invece che a destra sulla stessa riga. Lo stesso per «Lavori recenti» («Alcuni lavori
+                   scelti…» sotto il titolo). style.css ?v=106 (tutte le pagine).

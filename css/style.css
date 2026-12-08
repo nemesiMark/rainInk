@@ -119,6 +119,7 @@ body.fondo-nero { background: #070709; }
 .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 4rem; flex-wrap: wrap; margin-bottom: 3rem; }
 .sec-head h2 { margin: 0; }
 .sec-head > p { max-width: 40ch; }
+#lavori .sec-head, #video .sec-head { flex-direction: column; align-items: flex-start; gap: 1rem; }  /* frase sotto il titolo (6.52) */
 
 /* ---------- Pulsanti e link ---------- */
 .btn {
