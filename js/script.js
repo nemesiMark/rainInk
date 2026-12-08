@@ -75,6 +75,9 @@ function timeline() {
   function run() {
     t = false;
     var vh = window.innerHeight, r = tl.getBoundingClientRect(), line = vh * .6;
+    /* in fondo alla pagina la linea deve arrivare al riquadro del medico anche se non sale fino al 60% dello schermo (dalla 6.58) */
+    var resto = Math.max(0, document.documentElement.scrollHeight - vh - window.scrollY), fine = r.bottom - resto;
+    if (fine > line) line += (fine - line + 1) * clamp(1 - resto / vh);
     tl.style.setProperty('--p', clamp((line - r.top) / r.height).toFixed(4));
     steps.forEach(function (s) { s.classList.toggle('on', s.getBoundingClientRect().top < line); });
   }

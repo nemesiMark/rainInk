@@ -1105,3 +1105,7 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
 
 6.57 (08/12/2026)  «Cura del tatuaggio»: la linea della guida (grigia e rossa) scende di 3px e ora tocca il bordo curvo
                    del riquadro «Quando chiamare un medico» invece di fermarsi poco sopra. style.css ?v=108.
+
+6.58 (08/12/2026)  «Cura del tatuaggio»: in fondo alla pagina la linea rossa arriva sempre a toccare il riquadro
+                   «Quando chiamare un medico» (prima, su schermi alti, si fermava al 60% dello schermo e restava
+                   un tratto grigio). js/script.js, funzione timeline(); script.js ?v=31 (tutte le pagine).
