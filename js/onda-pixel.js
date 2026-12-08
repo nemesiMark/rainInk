@@ -1,4 +1,4 @@
-/* Rain Ink — sfondo a onda di pixel (dalla 6.35; prova-onda.html e, dalla 6.36, portfolio.html).
+/* Rain Ink — sfondo a onda di pixel (dalla 6.35; prova-onda.html, dalla 6.36 alla 6.41 portfolio.html, dalla 6.45 cura-del-tatuaggio.html).
    Basta una <canvas id="onda" aria-hidden="true"> nella pagina e, prima di questo file, js/vendor/three.min.js.
    Facoltativo: data-scala sulla canvas = misura dei cubetti (1 = quelli della prima prova; predefinito 0,3).
    L'onda e il puntatore lavorano in «unità d'onda» (U = 0,6): cambiando la misura dei cubetti l'onda resta grande uguale.

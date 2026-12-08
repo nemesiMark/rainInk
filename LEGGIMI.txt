@@ -1049,3 +1049,8 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    style.css ?v=97 (tutte le pagine).
 6.44 (08/12/2026)  Tolto l'alone rosso sotto la navbar, dietro l'intestazione delle pagine interne (FAQ, Cura del
                    tatuaggio, Lo studio, Portfolio, Privacy). style.css ?v=98 (tutte le pagine).
+6.45 (08/12/2026)  «Cura del tatuaggio», nuovo sfondo: torna l'onda di cubetti grigi 3D che era del portfolio
+                   (js/onda-pixel.js + modelli/cubetto.bin, cubetti piccoli e grigio scuro come nella 6.38, creste
+                   rosse, increspature col mouse o col dito) al posto della pelle che guarisce. Restano il velo
+                   dietro la colonna dei testi e i riquadri appena trasparenti. js/pelle.js resta nel progetto
+                   ma non è più caricato. onda-pixel.js ?v=5, style.css ?v=99.
