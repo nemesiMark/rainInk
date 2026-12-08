@@ -59,8 +59,10 @@ js/inchiostro.js         Solo studio.html: sfondo «inchiostro nell'acqua» (ved
                          goccia di modelli/goccia.bin e js/lastre3d.js
 js/pelle.js              Solo cura-del-tatuaggio.html: sfondo «pelle che guarisce», pelle
                          realistica come in una macrofoto (vedi 6.42); tutto nello shader
-js/galleria.js           Solo portfolio.html: sfondo «galleria buia» con fasci di luce e
-                         pulviscolo (vedi 6.42)
+js/pioggia-vetro.js      Solo portfolio.html (dalla 6.61): sfondo «pioggia sul vetro»; goccia di
+                         Blender modelli/goccia-vetro.bin (scripts/blender/goccia-vetro.py)
+js/galleria.js           Non più usato (dalla 6.61): la «galleria buia» con fasci di luce e
+                         pulviscolo che fu del portfolio (vedi 6.42)
 js/onda-pixel.js         Solo prova-onda.html (pagina di prova): l'onda di cubetti che stava
                          nel portfolio fino alla 6.41
 js/mappa.js              Mappa animata di «Dove siamo» (vedi DOVE SIAMO)
@@ -1117,3 +1119,13 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
 6.60 (08/12/2026)  Portfolio, «Manica a colori completa»: nuova foto images/lavori/tatuaggio-43-manica-a-colori-completa-2.jpg
                    (1200×1600) al posto della vecchia (data/lavori.json, portfolio.html rigenerato). La vecchia
                    tatuaggio-43-manica-a-colori-completa.jpg resta nella cartella, non più usata.
+
+6.61 (08/12/2026)  Portfolio, nuovo sfondo 3D «pioggia sul vetro» al posto della «galleria buia»: si guarda fuori da
+                   una finestra di notte; dietro il vetro appannato luci di strada sfocate (calde, qualcuna rosso neon,
+                   rare fredde) che salgono piano scorrendo la pagina. Sul vetro gocce: le piccole ferme, le grandi che
+                   ogni tanto scivolano a scatti lasciando una scia di goccioline e mangiandosi quelle che toccano; ne
+                   arrivano sempre di nuove. Ogni goccia fa da lente (dentro la strada capovolta e nitida, bordo scuro,
+                   riflesso). Il mouse o il dito asciugano il vetro, che poi si bagna di nuovo. La goccia è un modello di
+                   Blender: scripts/blender/goccia-vetro.py → modelli/goccia-vetro.bin; tutto il resto in js/pioggia-vetro.js.
+                   Stessa tela #galleria e stesso CSS; js/galleria.js resta nel progetto ma non è più usato.
+                   portfolio.html: pioggia-vetro.js ?v=1.
