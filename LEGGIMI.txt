@@ -1072,3 +1072,8 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                      onda-pixel.js) e il velo dietro i testi. Lo studio: l'acqua della vasca è quasi nera e
                      l'inchiostro scuro diventa fumo grigio, altrimenti sul nero non si vedrebbe; il rosso resta.
                    style.css ?v=101 (tutte le pagine), onda-pixel.js ?v=7, inchiostro.js ?v=3.
+6.50 (08/12/2026)  Home, «Contattaci»: vetro semitrasparente sfocato (lastra scura con bordo sottile e angoli
+                   arrotondati) dietro l'elenco dei contatti e dietro il modulo, perché i testi si leggano meglio
+                   sopra lo sfondo a gocce. Tolto il filo sopra il primo contatto e sotto l'ultimo.
+                   Poi più trasparente: fondo al 30% invece del 55%, sfocatura 10px invece di 14px.
+                   style.css ?v=103 (tutte le pagine).
