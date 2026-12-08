@@ -1077,3 +1077,6 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    sopra lo sfondo a gocce. Tolto il filo sopra il primo contatto e sotto l'ultimo.
                    Poi più trasparente: fondo al 30% invece del 55%, sfocatura 10px invece di 14px.
                    style.css ?v=103 (tutte le pagine).
+6.51 (08/12/2026)  Home: vetro ancora più trasparente (fondo al 15%, sfocatura 6px) e stesso vetro anche dietro
+                   l'elenco di «Dove siamo» (indirizzo, cellulare, orari), senza i fili sopra e sotto.
+                   style.css ?v=104 (tutte le pagine).
