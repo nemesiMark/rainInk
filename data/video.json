@@ -5,11 +5,6 @@
     "video": "video/video-06-donna-con-lanterna.mp4"
   },
   {
-    "foto": "images/lavori/video-01-una-seduta-in-studio.jpg",
-    "titolo": "Una seduta in studio",
-    "video": "video/video-01-una-seduta-in-studio.mp4"
-  },
-  {
     "foto": "images/lavori/video-02-robot-viola.jpg",
     "titolo": "Robot viola",
     "video": "video/video-02-robot-viola.mp4"
@@ -33,5 +28,10 @@
     "foto": "images/lavori/video-07-manica-a-colori-completa.jpg",
     "titolo": "Manica a colori completa",
     "video": "video/video-07-manica-a-colori-completa.mp4"
+  },
+  {
+    "foto": "images/lavori/video-01-una-seduta-in-studio.jpg",
+    "titolo": "Una seduta in studio",
+    "video": "video/video-01-una-seduta-in-studio.mp4"
   }
 ]
