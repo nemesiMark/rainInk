@@ -82,6 +82,21 @@ section { padding: clamp(5rem, 10vw, 7.5rem) 0; }
 .con-gocce #lavori::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: clamp(140px, 22vh, 240px); z-index: -1; pointer-events: none;
   background: linear-gradient(rgba(10, 10, 12, .95), rgba(10, 10, 12, .55) 35%, rgba(10, 10, 12, 0)); }
 .con-gocce .foot { position: relative; z-index: 1; background: rgba(43, 41, 46, .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* Scritte leggibili sopra le gocce (dalla 6.43): alone scuro e morbido dietro ogni testo, che spegne le linee
+   dello sfondo proprio dove passano le lettere; testi secondari più chiari ed etichette più spesse.
+   Niente alone dove il testo ha già un suo fondo (pulsanti, campi, mappa, video, lastre). */
+.con-gocce main > section:not(.hero) { text-shadow: 0 0 2px rgba(18, 17, 20, .95), 0 0 8px rgba(18, 17, 20, .85), 0 0 18px rgba(18, 17, 20, .7), 0 0 32px rgba(18, 17, 20, .45); }
+.con-gocce main > section:not(.hero) :is(.btn, input, textarea, .map, .map-replay, .clip video, .face) { text-shadow: none; }
+.con-gocce main > section:not(.hero) p:not(.studio-testo),
+.con-gocce .c-list small, .con-gocce .loc-list small, .con-gocce .wname small { color: #ddd7cb; }
+.con-gocce .c-list small, .con-gocce .loc-list small, .con-gocce .wname small { font-weight: 500; }
+.con-gocce .form-s label { font-weight: 600; }
+.con-gocce .form-s .check { color: #ddd7cb; font-weight: 500; }
+.con-gocce .eyebrow { font-weight: 600; }
+.con-gocce main > section .map-ok p { color: inherit; }
+.con-gocce .form-s input:not([type=checkbox]), .con-gocce .form-s textarea { background: #3e3c43; border-color: #5c5962; box-shadow: 0 4px 18px rgba(18, 17, 20, .45); }
+.con-gocce .form-s input:focus, .con-gocce .form-s textarea:focus { box-shadow: 0 0 0 4px rgba(255, 90, 74, .18); }
+.con-gocce .c-list, .con-gocce .c-list li, .con-gocce .loc-list, .con-gocce .loc-list li { border-color: #6a6670; }
 /* Sfondi 3D fissi di «Lo studio» (inchiostro nell'acqua, js/inchiostro.js) e «Cura del tatuaggio» (pelle che guarisce,
    js/pelle.js), dalla 6.40: tela fissa dietro, contenuti sopra; riquadri appena trasparenti. Senza WebGL resta il grigio. */
 .con-sfondo .sfondo3d { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: 0;

@@ -1041,3 +1041,9 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                      calda di sole che gira. La grana si calcola una volta sola all'avvio in tessere che si
                      ripetono senza giunte. La pagina carica ora js/vendor/three.min.js invece di lastre3d.js.
                    style.css ?v=96 e script.js ?v=29 (tutte le pagine), galleria.js ?v=1, pelle.js ?v=2.
+6.43 (08/12/2026)  Home, scritte più leggibili sopra lo sfondo a gocce (da «Lavori recenti» in giù): ogni testo ha
+                   dietro un alone scuro e morbido che spegne le linee dello sfondo dove passano le lettere
+                   (non su pulsanti, campi, mappa e video, che hanno già un fondo). Testi secondari, etichette
+                   dei contatti e informativa del modulo più chiari; etichette del modulo ed eyebrow più spessi;
+                   campi del modulo con bordo più visibile e ombra leggera; fili delle liste più chiari.
+                   style.css ?v=97 (tutte le pagine).
