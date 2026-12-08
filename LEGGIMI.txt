@@ -1064,3 +1064,11 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
 6.48 (08/12/2026)  Home, giostra dei video: inquadratura più bassa, quasi frontale (camera ad altezza 0,4 invece di
                    0,9, punto guardato -0,15 invece di -0,32); i video restano grandi uguale, anelli e gocce a
                    terra si vedono più di taglio. giostra-video.js ?v=3.
+6.49 (08/12/2026)  - Home, giostra dei video: camera un po' più su (altezza 0,55 invece di 0,4), anelli a terra meno
+                     schiacciati. giostra-video.js ?v=4.
+                   - Fondo quasi nero #070709 (come la home) anche per FAQ, Cura del tatuaggio e Lo studio: classe
+                     fondo-nero sul body (anche la home). Solo il fondo: riquadri, footer e testi restano com'erano.
+                     Cura: anche il fondo e la nebbia dell'onda di cubetti (data-fondo sulla tela, nuovo in
+                     onda-pixel.js) e il velo dietro i testi. Lo studio: l'acqua della vasca è quasi nera e
+                     l'inchiostro scuro diventa fumo grigio, altrimenti sul nero non si vedrebbe; il rosso resta.
+                   style.css ?v=101 (tutte le pagine), onda-pixel.js ?v=7, inchiostro.js ?v=3.

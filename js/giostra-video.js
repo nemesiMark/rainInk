@@ -15,7 +15,7 @@ try { var prova = document.createElement('canvas'); if (!(prova.getContext('webg
 var N = V.dati.length, PASSO = 2 * Math.PI / N;
 var LW = .5625, B = .024, FOTO_A = (LW - 2 * B) / (1 - 2 * B);   // lastra larga LW e alta 1; riquadro del video (B in lastra.py)
 var RG = .95;                                                    // raggio della giostra
-var DC = 2.7, CY = .4, LY = -.15;                               // camera: distanza dalla lastra davanti, altezza, punto guardato
+var DC = 2.7, CY = .55, LY = -.15;                               // camera: distanza dalla lastra davanti, altezza, punto guardato
 var GIRO = 3.2, ATTESA = 6;                                      // ogni quanti secondi gira da sola; pausa dopo un tocco
 var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;

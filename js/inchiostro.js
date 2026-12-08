@@ -103,7 +103,7 @@ var FRAG = {
     '  gl_FragColor = vec4( v, 0., 1. );',
     '}'
   ].join('\n'),
-  /* l'immagine: acqua grigia come la pagina, inchiostro nero e rosso con un po' di rilievo, riflessi se è limpida */
+  /* l'immagine: acqua quasi nera come la pagina (dalla 6.49; prima grigia), inchiostro grigio fumo e rosso con un po' di rilievo, riflessi se è limpida */
   mostra: TESTA + [
     'uniform sampler2D uTinta; uniform vec2 uLuce; uniform float uLimpida, uT, uAsp;',
     'float caustica( vec2 p, float t ) {',
@@ -121,10 +121,10 @@ var FRAG = {
     '  vec3 n = normalize( vec3( ( sL - sR ) * 2.5, ( sB - sT ) * 2.5, 1. ) );',
     '  vec3 l = normalize( vec3( uLuce - vUv, .55 ) );',
     '  float luce = max( dot( n, l ), 0. );',
-    '  vec3 c = vec3( .2, .192, .212 ) * ( .93 + .09 * vUv.y );',
+    '  vec3 c = vec3( .027, .027, .035 ) * ( .93 + .09 * vUv.y );',                // acqua quasi nera come la pagina (dalla 6.49)
     '  c += vec3( .95, .92, .88 ) * caustica( vUv, uT ) * .045 * uLimpida * ( .4 + .6 * vUv.y );',
     '  float aB = 1. - exp( -d.x * 1.5 ), aR = 1. - exp( -d.y * 1.7 );',
-    '  c = mix( c, vec3( .035, .032, .038 ), aB * .95 );',
+    '  c = mix( c, vec3( .17, .163, .18 ), aB * .9 );',                              // sul nero l\'inchiostro scuro diventa fumo grigio
     '  c = mix( c, mix( vec3( .8, .13, .09 ), vec3( .3, .035, .025 ), aR ), aR * .92 * ( 1. - aB * .55 ) );',
     '  float a = max( aB, aR );',
     '  c += vec3( .95, .9, .86 ) * pow( luce, 5. ) * .09 * a * ( 1. - a * .5 );',

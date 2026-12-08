@@ -73,7 +73,9 @@ section { padding: clamp(5rem, 10vw, 7.5rem) 0; }
    (js/gocce.js): una tela fissa dietro le sezioni, come l'onda del portfolio. Senza WebGL resta il grigio della pagina. */
 .home-page main > section:not(.hero) { background: none; }
 /* fondo della home quasi nero (dalla 6.47), come i cubetti della Cura; anche in js/gocce.js (FONDO) */
-html:has(body.home-page) { background: #070709; }
+html:has(body.fondo-nero) { background: #070709; }
+/* stesso fondo quasi nero anche per FAQ, Cura del tatuaggio e Lo studio (dalla 6.49): solo il fondo, i riquadri restano */
+body.fondo-nero { background: #070709; }
 .home-page { --bg: #070709; background: var(--bg); }
 .con-gocce #gocce { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: 0;
   opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
@@ -112,8 +114,8 @@ html:has(body.home-page) { background: #070709; }
 .con-sfondo .timeline ul li { background: rgba(60, 58, 63, .88); }
 /* velo dietro la colonna dei testi della Cura: la pelle resta viva ai lati, sotto i testi è più calma */
 .con-pelle::before { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(38, 37, 41, .2), rgba(38, 37, 41, .62) 22%, rgba(38, 37, 41, .62) 60%, rgba(38, 37, 41, 0) 82%); }
-@media (max-width: 900px) { .con-pelle::before { background: rgba(38, 37, 41, .5); } }
+  background: linear-gradient(90deg, rgba(7, 7, 9, .2), rgba(7, 7, 9, .62) 22%, rgba(7, 7, 9, .62) 60%, rgba(7, 7, 9, 0) 82%); }
+@media (max-width: 900px) { .con-pelle::before { background: rgba(7, 7, 9, .5); } }
 .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 4rem; flex-wrap: wrap; margin-bottom: 3rem; }
 .sec-head h2 { margin: 0; }
 .sec-head > p { max-width: 40ch; }
