@@ -1109,3 +1109,11 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
 6.58 (08/12/2026)  «Cura del tatuaggio»: in fondo alla pagina la linea rossa arriva sempre a toccare il riquadro
                    «Quando chiamare un medico» (prima, su schermi alti, si fermava al 60% dello schermo e restava
                    un tratto grigio). js/script.js, funzione timeline(); script.js ?v=31 (tutte le pagine).
+
+6.59 (08/12/2026)  Portfolio, «Creatura verde»: nuova foto images/lavori/tatuaggio-25-creatura-verde-2.jpg (1200×1600)
+                   al posto della vecchia (data/lavori.json, portfolio.html rigenerato). La vecchia
+                   tatuaggio-25-creatura-verde.jpg resta nella cartella, non più usata.
+
+6.60 (08/12/2026)  Portfolio, «Manica a colori completa»: nuova foto images/lavori/tatuaggio-43-manica-a-colori-completa-2.jpg
+                   (1200×1600) al posto della vecchia (data/lavori.json, portfolio.html rigenerato). La vecchia
+                   tatuaggio-43-manica-a-colori-completa.jpg resta nella cartella, non più usata.
