@@ -24,7 +24,7 @@
   renderer.setClearColor(FONDO, 1);
 
   var scena = new THREE.Scene();
-  scena.fog = new THREE.Fog(FONDO, 26, 58);
+  scena.fog = new THREE.Fog(FONDO.clone().convertSRGBToLinear(), 26, 58);   // nebbia e cubetti in lineare, così escono del colore scritto (dalla 6.55)
   var cam = new THREE.PerspectiveCamera(38, 1, 0.5, 120);
   var gruppo = new THREE.Group(); gruppo.scale.setScalar(S); scena.add(gruppo);
 
@@ -47,7 +47,7 @@
   }
 
   /* materiale grigio satinato con il neon rosso aggiunto nello shader (attributo aLuce per ogni cubetto) */
-  var mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(tela.getAttribute('data-colore') || '#121114'), roughness: 0.4, metalness: 0.12 });
+  var mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(tela.getAttribute('data-colore') || '#121114').convertSRGBToLinear(), roughness: 0.4, metalness: 0.12 });
   mat.onBeforeCompile = function (s) {
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nattribute float aLuce;\nvarying float vLuce;')

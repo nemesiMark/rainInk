@@ -1093,3 +1093,8 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
 
 6.54 (08/12/2026)  Foto «Drago blu» (images/lavori/tatuaggio-09-drago-blu.jpg) sostituita con la versione ritoccata
                    in photoNem (colori più vivaci); stesso nome e stesse dimensioni (1200×1600), JSON e pagine invariati.
+
+6.55 (08/12/2026)  «Cura del tatuaggio»: i cubetti dell'onda ora escono davvero quasi neri come il fondo della home (#070709).
+                   Il colore era già #070709 ma Three.js (r147, modo «legacy») lo trattava come lineare e lo schiariva
+                   in grigio; ora js/onda-pixel.js converte colore dei cubetti e nebbia in lineare. onda-pixel.js ?v=8
+                   (cura-del-tatuaggio.html e prova-onda.html).
