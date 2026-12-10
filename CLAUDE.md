@@ -10,7 +10,7 @@ Dettagli completi in **LEGGIMI.txt**: leggilo prima di modifiche non banali.
 ## Regole di lavoro
 - Rispondi sempre in italiano; anche LEGGIMI, commenti e messaggi di commit in italiano.
 - Ogni modifica va annotata in fondo a LEGGIMI.txt, sezione VERSIONI: numero successivo, data (gg/mm/aaaa), descrizione semplice. Se cambiano `css/style.css` o `js/*.js`, aggiorna il `?v=` nelle pagine.
-- Niente commit/push di tua iniziativa: Mark prova prima in locale. Commit e push solo su richiesta o con «g».
+- Commit e push automatici a fine lavoro (regola generale) e con «g».
 - «g» = commit e push: `git pull --rebase --autostash`, poi `python3 scripts/genera_lavori.py` e `python3 scripts/genera_lavori.py --check`, `git add -A`, commit in italiano, `git push`; poi attendi GitHub Actions (`gh run list`) e controlla il sito online.
 
 ## Ruota dei lavori in 3D
