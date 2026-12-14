@@ -197,9 +197,13 @@ con una password. La pagina di accesso dice «Entra per:» foto e video · testi
 - Cambia password: attuale + nuova due volte; stessa finestra con la barra («Cambio della
   password in corso…», almeno 1,5 s) → «Password cambiata correttamente» oppure
   «Password non cambiata» con «Correggi». Impronta PBKDF2 nel KV DATI.
-- Tentativi sbagliati: contati tutti insieme nel KV DATI (chiave «tentativi»): dopo 5 errori
-  (accesso o password attuale) l'area si blocca per tutti per 15 minuti, anche con la
-  password giusta; dopo il 3° e il 4° errore il messaggio dice quanti tentativi restano.
+- Tentativi sbagliati (dalla 6.72, ar 1.1): contati per indirizzo IP nel KV DATI (chiave
+  «tentativi:IP»): dopo 5 errori (accesso o password attuale) quell'indirizzo aspetta 15
+  minuti, anche con la password giusta; chi entra da un'altra rete non è bloccato. Dopo il
+  3° e il 4° errore il messaggio dice quanti tentativi restano.
+- Accesso (dalla 6.72, ar 1.1): scade dopo 3 ore senza usare l'area. Finché si lavora il
+  Worker manda un accesso nuovo (intestazioni X-Accesso e X-Accesso-Scade, al massimo ogni
+  5 minuti) e la pagina lo tiene al posto del vecchio.
 - Guida: pulsante «Guida» in alto; si apre da sola al primo accesso da un dispositivo.
   In alto tre schede Foto | Video | Testi (restano in vista scorrendo), sotto gli argomenti
   della scheda (Foto: Aggiungere, Riordinare, Modificare, Eliminare, Foto fisse, Formati e
@@ -1171,3 +1175,11 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
 
 6.71 (14/12/2026)  Pulizia: cancellati i file non più usati js/galleria.js (dalla 6.61), js/pelle.js e la
                    pagina di prova prova-onda.html. Nessun cambio alle pagine del sito.
+
+6.72 (14/12/2026)  Area riservata portata al modello ar 1.1 della skill area-ris (come Olimp 3.63), per la
+                   sicurezza. Tentativi sbagliati contati per indirizzo IP: prima chiunque poteva bloccare
+                   l'area per tutti sbagliando la password apposta. Accesso di 3 ore dall'ultimo uso al
+                   posto di 30 giorni, rinnovato da solo finché si lavora (anche durante il caricamento
+                   dei video). Gli accessi da 30 giorni già dati non valgono più: serve entrare di nuovo.
+                   Cambiano worker/area-riservata-worker.js (pubblicato prima del push) e
+                   area-riservata.html (ar-versione 1.1). Nessun cambio alle pagine del sito.

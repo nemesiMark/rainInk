@@ -26,7 +26,8 @@
  *   KV      DATI             un namespace KV (es. «rainink-area-riservata»). Lì si salva
  *                            l'impronta della password nuova (PBKDF2, mai la password in
  *                            chiaro). Finché nessuno la cambia vale ADMIN_PASSWORD.
- *                            Lì si contano anche le password sbagliate (chiave «tentativi»).
+ *                            Lì si contano anche le password sbagliate, per indirizzo IP
+ *                            (ar 1.1, chiave «tentativi:IP»): dopo 5 errori quell'indirizzo aspetta 15 minuti.
  * Nessuna chiave è scritta in questo file.
  */
 
@@ -60,7 +61,10 @@ const CARTELLA_FOTO = "images/lavori/";
 const MAX_FOTO_BYTES = 4 * 1024 * 1024;   // dopo il ridimensionamento nel browser sono ~0,3–0,6 MB
 const MAX_FOTO_PER_SALVATAGGIO = 12;
 const MAX_LAVORI = 300;
-const DURATA_ACCESSO_S = 30 * 24 * 3600;  // 30 giorni
+// accesso (ar 1.1): scade dopo 3 ore senza usare l'area; finché si lavora si rinnova da solo
+// (intestazione X-Accesso nelle risposte, al massimo ogni 5 minuti)
+const DURATA_ACCESSO_S = 3 * 3600;
+const RINNOVO_DOPO_S = 5 * 60;
 const PW_ITERAZIONI = 100000;              // massimo consentito da Cloudflare per PBKDF2
 const PW_MIN = 8, PW_MAX = 128;
 const FOTO_VALIDA = /^images\/(lavori|flash|home|studio|piercing)\/[a-z0-9][a-z0-9._-]{0,120}\.(jpe?g|png|webp|svg)$/;
@@ -77,13 +81,11 @@ export default {
     try {
       const url = new URL(request.url);
       if (request.method === "POST" && url.pathname === "/login") return await login(request, env, cors);
-      if (!(await accessoValido(request, env))) return json({ errore: "Accesso scaduto, entra di nuovo" }, 401, cors);
-      if (request.method === "GET" && url.pathname === "/spazio") return await leggiSpazio(env, cors);
-      if (request.method === "GET" && url.pathname === "/lavori") return await leggiLavori(env, cors);
-      if (request.method === "POST" && url.pathname === "/salva") return await salva(request, env, cors);
-      if (request.method === "POST" && url.pathname === "/video") return await caricaVideo(request, env, cors, url);
-      if (request.method === "POST" && url.pathname === "/password") return await cambiaPassword(request, env, cors);
-      return json({ errore: "Indirizzo non valido" }, 404, cors);
+      const acc = await accessoValido(request, env);
+      if (!acc) return json({ errore: "Accesso scaduto, entra di nuovo" }, 401, cors);
+      const risposta = await rotta(request, url, env, cors);
+      // il cambio password dà già un accesso nuovo (con la versione nuova): lì niente rinnovo
+      return url.pathname === "/password" ? risposta : await rinnova(risposta, acc, env);
     } catch (e) {
       // un 401 vuol dire solo «accesso scaduto»: nessun altro rifiuto deve far uscire chi lavora (ar 1.0)
       const stato = e && e.stato ? (e.stato === 401 ? 502 : e.stato) : 500;
@@ -91,6 +93,15 @@ export default {
     }
   },
 };
+
+async function rotta(request, url, env, cors) {
+  if (request.method === "GET" && url.pathname === "/spazio") return await leggiSpazio(env, cors);
+  if (request.method === "GET" && url.pathname === "/lavori") return await leggiLavori(env, cors);
+  if (request.method === "POST" && url.pathname === "/salva") return await salva(request, env, cors);
+  if (request.method === "POST" && url.pathname === "/video") return await caricaVideo(request, env, cors, url);
+  if (request.method === "POST" && url.pathname === "/password") return await cambiaPassword(request, env, cors);
+  return json({ errore: "Indirizzo non valido" }, 404, cors);
+}
 
 /* ---------- accesso ---------- */
 
@@ -109,13 +120,13 @@ async function login(request, env, cors) {
   return json(await nuovoAccesso(env, pw ? pw.versione : 0), 200, cors);
 }
 
-/* tentativi sbagliati: contati tutti insieme nel KV DATI (il sito lo gestisce una persona sola
-   e le modifiche sono rare): dopo MAX_ERRORI l'area riservata si blocca per tutti per
-   BLOCCO_S secondi, da qualunque dispositivo o rete (conta anche la password attuale sbagliata
-   nel cambio password). Senza il KV resta solo il rallentamento di 1,2 secondi. */
+/* tentativi sbagliati: contati nel KV DATI per indirizzo IP (ar 1.1; prima uno solo per tutti, così
+   chiunque poteva bloccare l'amministratore sbagliando apposta): dopo MAX_ERRORI quell'indirizzo
+   aspetta BLOCCO_S secondi (conta anche la password attuale sbagliata nel cambio password).
+   Senza il KV resta solo il rallentamento di 1,2 secondi. */
 const MAX_ERRORI = 5;
 const BLOCCO_S = 15 * 60;
-function chiaveTentativi() { return "tentativi"; }
+function chiaveTentativi(request) { return "tentativi:" + (request.headers.get("CF-Connecting-IP") || "?"); }
 function messaggioBlocco(s) { const m = Math.max(1, Math.ceil(s / 60)); return `Troppi tentativi sbagliati: per sicurezza riprova tra ${m} ${m === 1 ? "minuto" : "minuti"}`; }
 async function bloccato(request, env) {
   if (!env.DATI) return 0;
@@ -180,18 +191,31 @@ async function cambiaPassword(request, env, cors) {
   return json(await nuovoAccesso(env, versione), 200, cors);
 }
 
+// se l'accesso è valido restituisce { scade, v }, altrimenti null
 async function accessoValido(request, env) {
   const h = request.headers.get("Authorization") || "";
   const token = h.startsWith("Bearer ") ? h.slice(7) : "";
   const [dati, sig] = token.split(".");
-  if (!dati || !sig || !env.SESSION_SECRET) return false;
-  if (!(await ugualiCostante(sig, await firma(dati, env)))) return false;
+  if (!dati || !sig || !env.SESSION_SECRET) return null;
+  if (!(await ugualiCostante(sig, await firma(dati, env)))) return null;
   try {
     const { scade, v } = JSON.parse(new TextDecoder().decode(daB64url(dati)));
-    if (!(typeof scade === "number" && scade > Date.now() / 1000)) return false;
+    const ora = Date.now() / 1000;
+    // gli accessi di ar 1.0 duravano 30 giorni: oltre DURATA_ACCESSO_S non valgono più
+    if (!(typeof scade === "number" && scade > ora && scade <= ora + DURATA_ACCESSO_S + 60)) return null;
     const pw = await passwordSalvata(env);
-    return (v || 0) === (pw ? pw.versione : 0);
-  } catch { return false; }
+    return (v || 0) === (pw ? pw.versione : 0) ? { scade, v: v || 0 } : null;
+  } catch { return null; }
+}
+
+// finché si lavora l'accesso si allunga: dopo RINNOVO_DOPO_S dall'ultimo rinnovo la risposta porta
+// un accesso nuovo di DURATA_ACCESSO_S (X-Accesso e X-Accesso-Scade), che la pagina tiene al posto del vecchio
+async function rinnova(risposta, acc, env) {
+  if (acc.scade > Date.now() / 1000 + DURATA_ACCESSO_S - RINNOVO_DOPO_S) return risposta;
+  const n = await nuovoAccesso(env, acc.v);
+  risposta.headers.set("X-Accesso", n.token);
+  risposta.headers.set("X-Accesso-Scade", String(n.scade));
+  return risposta;
 }
 
 async function firma(testo, env) {
@@ -547,6 +571,7 @@ function intestazioniCors(request, env) {
     "Access-Control-Allow-Origin": ammessi.includes(origine) ? origine : (ammessi[0] || "null"),
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Authorization, Content-Type",
+    "Access-Control-Expose-Headers": "X-Accesso, X-Accesso-Scade",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin",
   };

@@ -10,7 +10,7 @@
 <meta name="ar-api" content="https://rainink-area-riservata.nemesi-mark.workers.dev">
 <meta name="ar-repo" content="nemesiMark/rainInk">
 <meta name="ar-branch" content="main">
-<meta name="ar-versione" content="1.0">
+<meta name="ar-versione" content="1.1">
 <link rel="icon" type="image/svg+xml" href="images/comune/favicon.svg">
 <link rel="apple-touch-icon" href="images/comune/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -798,6 +798,14 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
   ];
 
   /* ---------- chiamate al servizio ---------- */
+  /* ar 1.1: l'accesso scade dopo 3 ore senza usare l'area; finché si lavora il Worker manda un
+     accesso nuovo (X-Accesso) che prende il posto del vecchio. r: risposta di fetch o XMLHttpRequest */
+  function rinnova(r) {
+    var leggi = function (n) { return r.getResponseHeader ? r.getResponseHeader(n) : r.headers.get(n); };
+    var t = leggi('X-Accesso'), s = Number(leggi('X-Accesso-Scade'));
+    if (!t || !s || !token) return;
+    token = t; mem.set('ar-token', { token: t, scade: s });
+  }
   function chiama(percorso, corpo) {
     return fetch(API + percorso, {
       method: corpo ? 'POST' : 'GET',
@@ -806,6 +814,7 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (r.status === 401 && percorso !== '/login') { esci(); throw new Error('Accesso scaduto, entra di nuovo'); }
+        rinnova(r);
         if (!r.ok) { var e = new Error(d.errore || 'Errore ' + r.status); e.conflitto = !!d.conflitto; throw e; }
         return d;
       });
@@ -1601,6 +1610,7 @@ input[type=text],input[type=password]{border-radius:3px;background:#fff;border-c
       x.onload = function () {
         var d = {}; try { d = JSON.parse(x.responseText); } catch (e) {}
         if (x.status === 401) { esci(); return ko(new Error('Accesso scaduto, entra di nuovo')); }
+        rinnova(x);
         if (x.status !== 200 || !d.video) return ko(new Error(d.errore || 'Caricamento del video non riuscito'));
         ok(d.video);
       };

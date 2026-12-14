@@ -23,9 +23,8 @@ Dettagli completi in **LEGGIMI.txt**: leggilo prima di modifiche non banali.
 - I testi con `data-testo`, le foto con `data-slot` e le gallerie si cambiano nei JSON di `data/` (`testi.json`, `immagini.json`, `lavori.json`, `ruota.json`, `video.json`, `studio-home.json`), **non nell'HTML**: `scripts/genera_lavori.py` riscrive le pagine a ogni pubblicazione.
 - Ogni foto/video/testo è indipendente: modificare una sezione non deve mai toccare altre sezioni o pagine (unica eccezione: i sottomenu della navbar).
 - Se cambia il Worker o ciò che la pagina gli chiede, pubblica il Worker prima del push del sito (regola di `sites/CLAUDE.md`).
-- Area riservata: segue il modello **ar 1.0** della skill `area-ris` (regole comuni in `sites/CLAUDE.md`).
+- Area riservata: segue il modello **ar 1.1** della skill `area-ris` (regole comuni in `sites/CLAUDE.md`).
 - Le schermate della guida stanno in `images/guida/`; i punti `data-punti` si ricalcolano con `riquadri.py` della skill area-ris.
 
 ## In sospeso
 - Dati provvisori: P.IVA, orari, dominio, chiave Web3Forms sono ancora da chiedere al cliente (elenco in LEGGIMI, «DATI DA SOSTITUIRE»).
-- Area riservata da portare ad **ar 1.1** (modello aggiornato il 06/12/2026, già in Olimp 3.63): tentativi sbagliati contati per indirizzo IP (oggi chiunque può bloccare l'area sbagliando apposta) e accesso di 3 ore rinnovato al posto di 30 giorni. Cambia anche il Worker.
