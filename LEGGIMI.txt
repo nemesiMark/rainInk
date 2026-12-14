@@ -57,13 +57,9 @@ js/gocce.js              Solo home: sfondo a gocce d'inchiostro 3D da «Lavori r
                          (modelli/goccia.bin, modelli/colline.bin)
 js/inchiostro.js         Solo studio.html: sfondo «inchiostro nell'acqua» (vedi 6.40); usa la
                          goccia di modelli/goccia.bin e js/lastre3d.js
-js/pelle.js              Solo cura-del-tatuaggio.html: sfondo «pelle che guarisce», pelle
-                         realistica come in una macrofoto (vedi 6.42); tutto nello shader
 js/pioggia-vetro.js      Solo portfolio.html (dalla 6.61): sfondo «pioggia sul vetro»; goccia di
                          Blender modelli/goccia-vetro.bin (scripts/blender/goccia-vetro.py)
-js/galleria.js           Non più usato (dalla 6.61): la «galleria buia» con fasci di luce e
-                         pulviscolo che fu del portfolio (vedi 6.42)
-js/onda-pixel.js         Solo prova-onda.html (pagina di prova): l'onda di cubetti che stava
+js/onda-pixel.js         Solo cura-del-tatuaggio.html (dalla 6.45): l'onda di cubetti che stava
                          nel portfolio fino alla 6.41
 js/mappa.js              Mappa animata di «Dove siamo» (vedi DOVE SIAMO)
 js/cookie.js             Barra dei cookie e «Gestione cookie» nel footer
@@ -1172,3 +1168,6 @@ Ogni modifica al sito viene annotata qui con numero di versione e descrizione.
                    numero (home «Lavori recenti» e «Video», portfolio). La foto non sta più attaccata in alto ma è
                    al centro dello schermo, con lo stesso spazio sopra (X) e sotto (frecce). Provato a 393×852
                    (iPhone 16), 375×667 e 360×740. style.css ?v=114.
+
+6.71 (14/12/2026)  Pulizia: cancellati i file non più usati js/galleria.js (dalla 6.61), js/pelle.js e la
+                   pagina di prova prova-onda.html. Nessun cambio alle pagine del sito.

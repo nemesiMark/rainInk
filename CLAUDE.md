@@ -17,7 +17,6 @@ Dettagli completi in **LEGGIMI.txt**: leggilo prima di modifiche non banali.
 - Sfondo della home da «Lavori recenti» in giù: gocce d'inchiostro (tela fissa `#gocce`, `js/gocce.js`, `goccia.py` → `goccia.bin`; curve di livello di «Dove siamo» da `colline.py` → `colline.bin`). Le cinque figure e i passaggi in volo sono nello shader dentro il JS.
 - Portfolio: «pioggia sul vetro» (`js/pioggia-vetro.js`, `goccia-vetro.py` → `goccia-vetro.bin`, tela `#galleria` in `body.con-galleria`). Le foto sono lastre laccate che si inclinano col mouse (CSS `.work` + `js/script.js`).
 - Altre pagine (tela fissa `.sfondo3d` dentro `body.con-sfondo`): «Lo studio» ha l'inchiostro nell'acqua color avorio (`js/inchiostro.js`, fluido in WebGL 2; carica `js/lastre3d.js`); «Cura del tatuaggio» ha l'onda di cubetti grigi (`js/onda-pixel.js` + `cubetto.bin`).
-- File non più usati, rimasti nel progetto e pubblicati online: `js/galleria.js`, `js/pelle.js`, la pagina di prova `prova-onda.html`. Da cancellare se Mark è d'accordo.
 
 ## Area riservata e contenuti
 - Il cliente modifica foto, video e testi dall'area riservata (`area-riservata.html` + Worker Cloudflare in `worker/`), che salva i JSON in `data/` direttamente su GitHub: fai sempre `git pull` prima di lavorare.
