@@ -8,9 +8,8 @@ Dettagli completi in **LEGGIMI.txt**: leggilo prima di modifiche non banali.
 - Video: non sono nel repository, stanno nella release «video» (`gh release download video -D video`).
 
 ## Regole di lavoro
-- LEGGIMI, commenti e messaggi di commit in italiano.
 - Ogni modifica va annotata in fondo a LEGGIMI.txt, sezione VERSIONI: numero successivo, data (gg/mm/aaaa), descrizione semplice. Se cambiano `css/style.css` o `js/*.js`, aggiorna il `?v=` nelle pagine.
-- Sequenza di commit e push (automatica o con «g»): `git pull --rebase --autostash`, poi `python3 scripts/genera_lavori.py` e `python3 scripts/genera_lavori.py --check`, `git add -A`, commit in italiano, `git push`; poi attendi GitHub Actions (`gh run list`) e controlla il sito online.
+- Sequenza di commit e push (automatica o con «g»): `git pull --rebase --autostash`, poi `python3 scripts/genera_lavori.py` e `python3 scripts/genera_lavori.py --check`, `git add -A`, commit, `git push`; poi attendi GitHub Actions (`gh run list`) e controlla il sito online.
 
 ## Grafica 3D (Three.js r147 in `js/vendor/three.min.js`; modelli Blender in `scripts/blender/` → `modelli/*.bin`)
 - «Lavori recenti»: ruota di lastre 3D (`lastra.py` → `lastra.bin`), disegnate da `js/lastre3d.js`, pose da `js/home.js` (`window.__ruota`). Senza WebGL resta la ruota in CSS.
