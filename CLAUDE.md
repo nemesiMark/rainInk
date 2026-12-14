@@ -9,7 +9,7 @@ Dettagli completi in **LEGGIMI.txt**: leggilo prima di modifiche non banali.
 
 ## Regole di lavoro
 - Ogni modifica va annotata in fondo a LEGGIMI.txt, sezione VERSIONI: numero successivo, data (gg/mm/aaaa), descrizione semplice. Se cambiano `css/style.css` o `js/*.js`, aggiorna il `?v=` nelle pagine.
-- Sequenza di commit e push (automatica o con «g»): `git pull --rebase --autostash`, poi `python3 scripts/genera_lavori.py` e `python3 scripts/genera_lavori.py --check`, `git add -A`, commit, `git push`; poi attendi GitHub Actions (`gh run list`) e controlla il sito online.
+- Commit e push (passi del CLAUDE.md generale): dopo il `git pull` e prima di `git add`, `python3 scripts/genera_lavori.py` e poi `--check`. Dopo il push attendi GitHub Actions (`gh run list`) e controlla il sito online.
 
 ## Grafica 3D (Three.js r147 in `js/vendor/three.min.js`; modelli Blender in `scripts/blender/` → `modelli/*.bin`)
 - «Lavori recenti»: ruota di lastre 3D (`lastra.py` → `lastra.bin`), disegnate da `js/lastre3d.js`, pose da `js/home.js` (`window.__ruota`). Senza WebGL resta la ruota in CSS.
@@ -17,15 +17,16 @@ Dettagli completi in **LEGGIMI.txt**: leggilo prima di modifiche non banali.
 - Sfondo della home da «Lavori recenti» in giù: gocce d'inchiostro (tela fissa `#gocce`, `js/gocce.js`, `goccia.py` → `goccia.bin`; curve di livello di «Dove siamo» da `colline.py` → `colline.bin`). Le cinque figure e i passaggi in volo sono nello shader dentro il JS.
 - Portfolio: «pioggia sul vetro» (`js/pioggia-vetro.js`, `goccia-vetro.py` → `goccia-vetro.bin`, tela `#galleria` in `body.con-galleria`). Le foto sono lastre laccate che si inclinano col mouse (CSS `.work` + `js/script.js`).
 - Altre pagine (tela fissa `.sfondo3d` dentro `body.con-sfondo`): «Lo studio» ha l'inchiostro nell'acqua color avorio (`js/inchiostro.js`, fluido in WebGL 2; carica `js/lastre3d.js`); «Cura del tatuaggio» ha l'onda di cubetti grigi (`js/onda-pixel.js` + `cubetto.bin`).
-- File non più usati, rimasti nel progetto: `js/galleria.js`, `js/pelle.js`, la pagina di prova `prova-onda.html`.
+- File non più usati, rimasti nel progetto e pubblicati online: `js/galleria.js`, `js/pelle.js`, la pagina di prova `prova-onda.html`. Da cancellare se Mark è d'accordo.
 
 ## Area riservata e contenuti
 - Il cliente modifica foto, video e testi dall'area riservata (`area-riservata.html` + Worker Cloudflare in `worker/`), che salva i JSON in `data/` direttamente su GitHub: fai sempre `git pull` prima di lavorare.
 - I testi con `data-testo`, le foto con `data-slot` e le gallerie si cambiano nei JSON di `data/` (`testi.json`, `immagini.json`, `lavori.json`, `ruota.json`, `video.json`, `studio-home.json`), **non nell'HTML**: `scripts/genera_lavori.py` riscrive le pagine a ogni pubblicazione.
 - Ogni foto/video/testo è indipendente: modificare una sezione non deve mai toccare altre sezioni o pagine (unica eccezione: i sottomenu della navbar).
-- Se cambia il Worker o ciò che la pagina gli chiede, pubblica il Worker (`npx wrangler deploy` da `worker/`) prima del push del sito.
-- Area riservata: segue il modello **ar 1.0** della skill `area-ris` (`~/.claude/skills/area-ris/modello`, siti in `SITI.md`). Ogni correzione o miglioria all'area va prima nel modello, poi qui; verifica con `bash ~/.claude/skills/area-ris/strumenti/verifica.sh .`.
+- Se cambia il Worker o ciò che la pagina gli chiede, pubblica il Worker prima del push del sito (regola di `sites/CLAUDE.md`).
+- Area riservata: segue il modello **ar 1.0** della skill `area-ris` (regole comuni in `sites/CLAUDE.md`).
 - Le schermate della guida stanno in `images/guida/`; i punti `data-punti` si ricalcolano con `riquadri.py` della skill area-ris.
 
-## Dati provvisori
-P.IVA, orari, dominio, chiave Web3Forms sono ancora da chiedere al cliente (elenco in LEGGIMI, «DATI DA SOSTITUIRE»).
+## In sospeso
+- Dati provvisori: P.IVA, orari, dominio, chiave Web3Forms sono ancora da chiedere al cliente (elenco in LEGGIMI, «DATI DA SOSTITUIRE»).
+- Area riservata da portare ad **ar 1.1** (modello aggiornato il 06/12/2026, già in Olimp 3.63): tentativi sbagliati contati per indirizzo IP (oggi chiunque può bloccare l'area sbagliando apposta) e accesso di 3 ore rinnovato al posto di 30 giorni. Cambia anche il Worker.
